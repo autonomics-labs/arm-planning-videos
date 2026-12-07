@@ -23,11 +23,12 @@ captions and a full transcript.
 | `08-toppra` | 08 | the TOPP-RA timing widget | 36 s |
 | `10-controllers-and-execution` | 10 | the tracking-controller widget: feedforward, stiffer feedback, and latency | 38 s |
 | `11-constrained-motion` | 11 (optional) | Meshcat: cup upright on line A; the joint-step guard stops line D | 39 s |
+| `capstone-pick-and-place` | Capstone (optional) | Meshcat: seven-stage pick-and-place; the valid reference still tips the cup | 42 s |
 
-Chapter 11 is optional material. The course’s main path ends at chapter 10.
+Chapter 11 and the capstone are optional material. The course’s main path ends at chapter 10.
 
 Every number in the on-screen captions was read from the widget's own `getState()` or the recorded demo’s own
-paths and output while recording, not typed in. Chapters 07 and 09, plus the capstone, have no video yet; their scripts are ready.
+paths and output while recording, not typed in. Chapters 07 and 09 have no video yet; their scripts are ready.
 
 ```
 site/index.html        the page (generated: python tools/build_index.py, from videos.json)
@@ -42,7 +43,7 @@ videos.json            title, chapter link, length, sizes, status and transcript
 
 The page has no scripts, no cookies, no analytics and no third-party requests; its Content-Security-Policy allows
 only this site. Videos use `preload="none"`, so nothing but the poster images downloads until a reader presses
-play; GitHub Pages then streams them with HTTP range requests. The whole site is under 18 MB.
+play; GitHub Pages then streams them with HTTP range requests. The whole site is under 20 MB.
 
 ## Re-rendering or replacing narration
 

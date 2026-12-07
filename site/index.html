@@ -17,8 +17,8 @@
     <h1>Course videos</h1>
     <p>Short narrated screen recordings of the course's demos and interactive widgets. Each one asks you to
       <strong>predict</strong> what will happen before it shows you, with timed captions.</p>
-    <p>Available now: chapters 00–06, 08, and 10, plus optional chapter 11. Chapters 07 and 09, plus
-      the optional capstone, have no video yet.</p>
+    <p>Available now: chapters 00–06, 08, and 10, plus optional chapter 11 and the optional capstone.
+      Chapters 07 and 09 have no video yet.</p>
   </header>
   <main id="videos">
     <article id="00-start-here" aria-labelledby="00-start-here-title">
@@ -269,6 +269,33 @@
           <p>Near full reach, the elbow straightens. The same tool steps demand more and more joint motion.</p>
           <p>Seventy-seven percent. The next step would exceed the joint-jump guard.</p>
           <p>Keep the guard. Stop short, change the tool orientation, or move the line.</p>
+        </div>
+      </details>
+    </article>
+    <article id="capstone-pick-and-place" aria-labelledby="capstone-pick-and-place-title">
+      <h2 id="capstone-pick-and-place-title"><span class="num">Capstone</span> Pick, carry, place (optional)</h2>
+      <video controls preload="none" playsinline width="1280" height="720" poster="posters/capstone-pick-and-place.jpg"
+             aria-describedby="capstone-pick-and-place-about">
+        <source src="videos/capstone-pick-and-place.mp4" type="video/mp4">
+        <source src="videos/capstone-pick-and-place.webm" type="video/webm">
+        <track kind="captions" srclang="en" label="English" src="captions/capstone-pick-and-place.vtt">
+        Your browser can't play this video here: <a href="videos/capstone-pick-and-place.mp4">download the MP4</a>.
+      </video>
+      <p id="capstone-pick-and-place-about" class="about">Optional material. The capstone reference solution in the Meshcat viewer, public scene seed 0, course v1.3.0. 42 s.
+        Narration: synthetic voice (Kokoro-82M, Apache 2.0).
+        <a href="https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/capstone/">Read the optional capstone on the course site</a> ·
+        <a href="videos/capstone-pick-and-place.mp4" download>MP4, 886 kB</a> ·
+        <a href="videos/capstone-pick-and-place.webm" download>WebM, 802 kB</a></p>
+      <details>
+        <summary>Transcript</summary>
+        <div class="narration">
+          <p>Optional capstone: pick a cup off a shelf, then place it on a table.</p>
+          <p>The reference passes. Predict: does collision-free also mean spill-free?</p>
+          <p>Choose a grasp and approach straight. The held cup joins the collision model.</p>
+          <p>Plan the transfer, then time and track it. All seven stages complete.</p>
+          <p>The referee says valid on this public scene.</p>
+          <p>Yet the cup tips a hundred and six degrees.</p>
+          <p>No-spill needs every variant within ten degrees. Keeping it upright is chapter eleven&#x27;s challenge.</p>
         </div>
       </details>
     </article>
