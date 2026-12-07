@@ -14,7 +14,7 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-COURSE = "https://autonomics-labs.github.io/arm-planning-is-not-magic/"
+COURSE = "https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/"
 REPO = "https://github.com/autonomics-labs/arm-planning-videos"
 PARAGRAPH_GAP_SECONDS = 1.4
 

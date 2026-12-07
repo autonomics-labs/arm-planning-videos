@@ -6,8 +6,8 @@ TOPP-RA plots path speed against path position.
 00:00:03.400 --> 00:00:06.847 line:60% position:81%,center size:33% align:center
 From 2.2 seconds, double the speed limit: half the time?
 
-00:00:15.350 --> 00:00:20.892 line:60% position:81%,center size:33% align:center
+00:00:12.800 --> 00:00:18.348 line:60% position:81%,center size:33% align:center
 2.19 seconds. Almost no change. In the bend, acceleration caps the speed.
 
-00:00:29.350 --> 00:00:35.503 line:60% position:81%,center size:33% align:center
+00:00:24.701 --> 00:00:30.862 line:60% position:81%,center size:33% align:center
 Double acceleration instead: 1.7 seconds. Where the curves touch, that limit sets the pace.

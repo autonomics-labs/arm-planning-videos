@@ -1,6 +1,6 @@
 02 — The Jacobian: what the elbow singularity costs
 The Chapter 02 Jacobian velocity-ellipse widget on the course site (32 s).
-Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/02_forward_kinematics/
+Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/02_forward_kinematics/
 Narration: synthetic voice (Kokoro-82M, Apache 2.0). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
 
 The Jacobian maps joint speeds to tool speeds: this ellipse. Predict: straighten the elbow. Which way can the tool no longer move?

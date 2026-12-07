@@ -1,6 +1,6 @@
 06 — Shortcut first, then fit the curve
 The Chapter 06 path-smoothing widget on the course site (29 s).
-Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/06_path_smoothing/
+Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/06_path_smoothing/
 Narration: synthetic voice (Kokoro-82M, Apache 2.0). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
 
 Raw RRT paths zig-zag. Fit a smooth B-spline with zero shortcuts: will it stay collision-free?

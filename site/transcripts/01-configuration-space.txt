@@ -1,6 +1,6 @@
 01 — Configuration space: where obstacles really live
-The Chapter 01 configuration-space twin widget on the course site (26 s).
-Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/01_configuration_space/
+The Chapter 01 configuration-space twin widget on the course site (25 s).
+Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/01_configuration_space/
 Narration: synthetic voice (Kokoro-82M, Apache 2.0). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
 
 A two-link arm on the left, and its C-space on the right. Drag an obstacle to the base. Which vanish first: columns or rows?

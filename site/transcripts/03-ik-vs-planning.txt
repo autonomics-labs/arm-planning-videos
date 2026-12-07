@@ -1,6 +1,6 @@
 03 — IK is not planning
 The Chapter 03 UR5 inverse-kinematics viewer on the course site (33 s).
-Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/03_ik_vs_planning/
+Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/03_ik_vs_planning/
 Narration: synthetic voice (Kokoro-82M, Apache 2.0). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
 
 IK asks: which joint angles put the UR5 tool on those target axes? Predict: how many different arm shapes reach this exact pose?
