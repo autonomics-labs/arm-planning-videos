@@ -90,11 +90,11 @@ def article(v: dict, paragraphs: list[str], txt_bytes: int) -> str:
     <article id="{vid}" aria-labelledby="{vid}-title">
       <h2 id="{vid}-title"><span class="num">{n}</span> {escape(v["title"])}</h2>
       <video controls preload="none" playsinline width="1280" height="720" poster="posters/{vid}.jpg"
-             aria-describedby="{vid}-about">
+             aria-labelledby="{vid}-title" aria-describedby="{vid}-about">
         <source src="videos/{vid}.mp4" type="video/mp4">
         <source src="videos/{vid}.webm" type="video/webm">
         <track kind="captions" srclang="en" label="English" src="captions/{vid}.vtt">
-        Your browser can't play this video here: <a href="videos/{vid}.mp4">download the MP4</a>.
+        <p hidden>Your browser cannot play embedded video here: <a href="videos/{vid}.mp4" download>download the MP4</a>.</p>
       </video>
       <p id="{vid}-about" class="about">{optional_label}{escape(v["shows"])}. {v["duration_s"]:.0f} s.
         Narration: synthetic voice (Kokoro-82M, Apache 2.0).

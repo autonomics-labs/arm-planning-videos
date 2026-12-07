@@ -69,6 +69,19 @@ class TranscriptTests(unittest.TestCase):
             )
             self.assertIsNotNone(article_match)
             article_html = article_match.group(0)
+            self.assertIn(f'id="{vid}-title"', article_html)
+            self.assertIn(f'aria-labelledby="{vid}-title"', article_html)
+            self.assertIn(f'aria-describedby="{vid}-about"', article_html)
+            video_match = re.search(r"<video\b[^>]*>(.*?)</video>", article_html, re.S)
+            self.assertIsNotNone(video_match)
+            video_inner = video_match.group(1)
+            self.assertIn(f'aria-labelledby="{vid}-title"', video_match.group(0))
+            self.assertRegex(
+                video_inner,
+                rf'<p hidden>[^<]*<a href="videos/{re.escape(vid)}\.mp4" download>[^<]+</a>\.</p>',
+            )
+            outside_hidden = re.sub(r"<(?:source|track)\b[^>]*>|<p hidden>.*?</p>", "", video_inner, flags=re.S)
+            self.assertEqual(outside_hidden.strip(), "")
             self.assertLess(
                 article_html.index("</video>"),
                 article_html.index(f'href="transcripts/{vid}.txt"'),
