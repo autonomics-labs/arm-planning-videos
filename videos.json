@@ -126,6 +126,24 @@
   ]
  },
  {
+  "id": "07-path-vs-trajectory",
+  "chapter": "07",
+  "title": "Do more waypoints make the robot slower?",
+  "course_page": "https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/07_path_vs_trajectory/",
+  "shows": "The Chapter 07 trajectory-scrubber widget on the course site, course v1.4.0",
+  "duration_s": 26.0,
+  "mp4_kb": 549,
+  "webm_kb": 629,
+  "status": "narrated",
+  "narration": [
+   "One path, timed three ways: same geometry, three clocks.",
+   "Predict: four times the waypoints. Which timing gets slower?",
+   "Only stopping at each waypoint: seven point four seconds becomes fifteen.",
+   "One smooth curve still takes two point two.",
+   "Waypoints cost time only when the robot stops at them."
+  ]
+ },
+ {
   "id": "08-toppra",
   "chapter": "08",
   "title": "TOPP-RA: which limit sets the time?",
@@ -140,6 +158,25 @@
    "From 2.2 seconds, double the speed limit: half the time?",
    "2.19 seconds. Almost no change. In the bend, acceleration caps the speed.",
    "Double acceleration instead: 1.7 seconds. Where the curves touch, that limit sets the pace."
+  ]
+ },
+ {
+  "id": "09-ruckig-vs-toppra",
+  "chapter": "09",
+  "title": "Where does Ruckig's extra time go?",
+  "course_page": "https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/09_ruckig_vs_toppra/",
+  "shows": "The Chapter 09 Ruckig-versus-TOPP-RA widget on the course site, course v1.4.0",
+  "duration_s": 31.8,
+  "mp4_kb": 800,
+  "webm_kb": 982,
+  "status": "narrated",
+  "narration": [
+   "TOPP-RA takes one point two seconds here. Ruckig, two point six.",
+   "Predict: how much of that is the jerk limit, and how much is the stop?",
+   "Let the jerk limit go to a thousand.",
+   "One point six seven: TOPP-RA's time when it stops midway. The rest is the stop.",
+   "Now a very tight jerk limit.",
+   "Four and a half seconds: ramping the acceleration gently costs time."
   ]
  },
  {

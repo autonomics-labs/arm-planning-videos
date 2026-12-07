@@ -17,8 +17,7 @@
     <h1>Course videos</h1>
     <p>Short narrated screen recordings of the course's demos and interactive widgets. Each one asks you to
       <strong>predict</strong> what will happen before it shows you, with timed captions and plain-text transcripts.</p>
-    <p>Available now: chapters 00–06, 08, and 10, plus optional chapter 11 and the optional capstone.
-      Chapters 07 and 09 have no video yet.</p>
+    <p>Available now: chapters 00–10, plus optional chapter 11 and the optional capstone.</p>
   </header>
   <main id="videos">
     <article id="00-start-here" aria-labelledby="00-start-here-title">
@@ -189,6 +188,30 @@
         </div>
       </details>
     </article>
+    <article id="07-path-vs-trajectory" aria-labelledby="07-path-vs-trajectory-title">
+      <h2 id="07-path-vs-trajectory-title"><span class="num">07</span> Do more waypoints make the robot slower?</h2>
+      <video controls preload="none" playsinline width="1280" height="720" poster="posters/07-path-vs-trajectory.jpg"
+             aria-describedby="07-path-vs-trajectory-about">
+        <source src="videos/07-path-vs-trajectory.mp4" type="video/mp4">
+        <source src="videos/07-path-vs-trajectory.webm" type="video/webm">
+        <track kind="captions" srclang="en" label="English" src="captions/07-path-vs-trajectory.vtt">
+        Your browser can't play this video here: <a href="videos/07-path-vs-trajectory.mp4">download the MP4</a>.
+      </video>
+      <p id="07-path-vs-trajectory-about" class="about">The Chapter 07 trajectory-scrubber widget on the course site, course v1.4.0. 26 s.
+        Narration: synthetic voice (Kokoro-82M, Apache 2.0).
+        <a href="https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/07_path_vs_trajectory/">Read chapter 07 on the course site</a> ·
+        <a href="transcripts/07-path-vs-trajectory.txt">Plain-text transcript, 647 B</a> ·
+        <a href="videos/07-path-vs-trajectory.mp4" download>MP4, 549 kB</a> ·
+        <a href="videos/07-path-vs-trajectory.webm" download>WebM, 629 kB</a></p>
+      <details>
+        <summary>Transcript</summary>
+        <div class="narration">
+          <p>One path, timed three ways: same geometry, three clocks. Predict: four times the waypoints. Which timing gets slower?</p>
+          <p>Only stopping at each waypoint: seven point four seconds becomes fifteen. One smooth curve still takes two point two.</p>
+          <p>Waypoints cost time only when the robot stops at them.</p>
+        </div>
+      </details>
+    </article>
     <article id="08-toppra" aria-labelledby="08-toppra-title">
       <h2 id="08-toppra-title"><span class="num">08</span> TOPP-RA: which limit sets the time?</h2>
       <video controls preload="none" playsinline width="1280" height="720" poster="posters/08-toppra.jpg"
@@ -210,6 +233,31 @@
           <p>TOPP-RA plots path speed against path position. From 2.2 seconds, double the speed limit: half the time?</p>
           <p>2.19 seconds. Almost no change. In the bend, acceleration caps the speed.</p>
           <p>Double acceleration instead: 1.7 seconds. Where the curves touch, that limit sets the pace.</p>
+        </div>
+      </details>
+    </article>
+    <article id="09-ruckig-vs-toppra" aria-labelledby="09-ruckig-vs-toppra-title">
+      <h2 id="09-ruckig-vs-toppra-title"><span class="num">09</span> Where does Ruckig&#x27;s extra time go?</h2>
+      <video controls preload="none" playsinline width="1280" height="720" poster="posters/09-ruckig-vs-toppra.jpg"
+             aria-describedby="09-ruckig-vs-toppra-about">
+        <source src="videos/09-ruckig-vs-toppra.mp4" type="video/mp4">
+        <source src="videos/09-ruckig-vs-toppra.webm" type="video/webm">
+        <track kind="captions" srclang="en" label="English" src="captions/09-ruckig-vs-toppra.vtt">
+        Your browser can't play this video here: <a href="videos/09-ruckig-vs-toppra.mp4">download the MP4</a>.
+      </video>
+      <p id="09-ruckig-vs-toppra-about" class="about">The Chapter 09 Ruckig-versus-TOPP-RA widget on the course site, course v1.4.0. 32 s.
+        Narration: synthetic voice (Kokoro-82M, Apache 2.0).
+        <a href="https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/09_ruckig_vs_toppra/">Read chapter 09 on the course site</a> ·
+        <a href="transcripts/09-ruckig-vs-toppra.txt">Plain-text transcript, 702 B</a> ·
+        <a href="videos/09-ruckig-vs-toppra.mp4" download>MP4, 800 kB</a> ·
+        <a href="videos/09-ruckig-vs-toppra.webm" download>WebM, 982 kB</a></p>
+      <details>
+        <summary>Transcript</summary>
+        <div class="narration">
+          <p>TOPP-RA takes one point two seconds here. Ruckig, two point six. Predict: how much of that is the jerk limit, and how much is the stop?</p>
+          <p>Let the jerk limit go to a thousand.</p>
+          <p>One point six seven: TOPP-RA&#x27;s time when it stops midway. The rest is the stop. Now a very tight jerk limit.</p>
+          <p>Four and a half seconds: ramping the acceleration gently costs time.</p>
         </div>
       </details>
     </article>

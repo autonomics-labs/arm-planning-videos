@@ -1,0 +1,10 @@
+07 — Do more waypoints make the robot slower?
+The Chapter 07 trajectory-scrubber widget on the course site, course v1.4.0 (26 s).
+Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/07_path_vs_trajectory/
+Narration: synthetic voice (Kokoro-82M, Apache 2.0). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
+
+One path, timed three ways: same geometry, three clocks. Predict: four times the waypoints. Which timing gets slower?
+
+Only stopping at each waypoint: seven point four seconds becomes fifteen. One smooth curve still takes two point two.
+
+Waypoints cost time only when the robot stops at them.

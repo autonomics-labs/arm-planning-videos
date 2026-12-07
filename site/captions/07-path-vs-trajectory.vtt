@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.008 line:60% position:81%,center size:33% align:center
+One path, timed three ways: same geometry, three clocks.
+
+00:00:04.900 --> 00:00:08.022 line:60% position:81%,center size:33% align:center
+Predict: four times the waypoints. Which timing gets slower?
+
+00:00:11.280 --> 00:00:15.459 line:60% position:81%,center size:33% align:center
+Only stopping at each waypoint: seven point four seconds becomes fifteen.
+
+00:00:16.800 --> 00:00:18.962 line:60% position:81%,center size:33% align:center
+One smooth curve still takes two point two.
+
+00:00:20.510 --> 00:00:23.365 line:60% position:81%,center size:33% align:center
+Waypoints cost time only when the robot stops at them.

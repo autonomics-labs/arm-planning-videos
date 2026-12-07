@@ -1,0 +1,12 @@
+09 — Where does Ruckig's extra time go?
+The Chapter 09 Ruckig-versus-TOPP-RA widget on the course site, course v1.4.0 (32 s).
+Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/09_ruckig_vs_toppra/
+Narration: synthetic voice (Kokoro-82M, Apache 2.0). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
+
+TOPP-RA takes one point two seconds here. Ruckig, two point six. Predict: how much of that is the jerk limit, and how much is the stop?
+
+Let the jerk limit go to a thousand.
+
+One point six seven: TOPP-RA's time when it stops midway. The rest is the stop. Now a very tight jerk limit.
+
+Four and a half seconds: ramping the acceleration gently costs time.

@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.281 line:60% position:81%,center size:33% align:center
+TOPP-RA takes one point two seconds here. Ruckig, two point six.
+
+00:00:04.900 --> 00:00:08.671 line:60% position:81%,center size:33% align:center
+Predict: how much of that is the jerk limit, and how much is the stop?
+
+00:00:10.900 --> 00:00:12.823 line:60% position:81%,center size:33% align:center
+Let the jerk limit go to a thousand.
+
+00:00:15.610 --> 00:00:20.446 line:60% position:81%,center size:33% align:center
+One point six seven: TOPP-RA's time when it stops midway. The rest is the stop.
+
+00:00:21.110 --> 00:00:22.699 line:60% position:81%,center size:33% align:center
+Now a very tight jerk limit.
+
+00:00:25.910 --> 00:00:29.659 line:60% position:81%,center size:33% align:center
+Four and a half seconds: ramping the acceleration gently costs time.
