@@ -17,8 +17,8 @@
     <h1>Course videos</h1>
     <p>Short narrated screen recordings of the course's demos and interactive widgets. Each one asks you to
       <strong>predict</strong> what will happen before it shows you, with timed captions.</p>
-    <p>Available now: chapters 00, 01, 03–06, and 08. Chapters 02, 07, 09, and 10, plus the capstone,
-      have no video yet.</p>
+    <p>Available now: chapters 00–06 and 08. Chapters 07, 09, and 10, plus the capstone, have no video
+      yet.</p>
   </header>
   <main id="videos">
     <article id="00-start-here" aria-labelledby="00-start-here-title">
@@ -68,6 +68,32 @@
           <p>Drag an obstacle to the base. Which vanish first: columns or rows?</p>
           <p>Watch the orange columns widen: for those shoulder angles, no elbow angle helps.</p>
           <p>Once the obstacle sits on the base, every configuration is forbidden.</p>
+        </div>
+      </details>
+    </article>
+    <article id="02-forward-kinematics" aria-labelledby="02-forward-kinematics-title">
+      <h2 id="02-forward-kinematics-title"><span class="num">02</span> The Jacobian: what the elbow singularity costs</h2>
+      <video controls preload="none" playsinline width="1280" height="720" poster="posters/02-forward-kinematics.jpg"
+             aria-describedby="02-forward-kinematics-about">
+        <source src="videos/02-forward-kinematics.mp4" type="video/mp4">
+        <source src="videos/02-forward-kinematics.webm" type="video/webm">
+        <track kind="captions" srclang="en" label="English" src="captions/02-forward-kinematics.vtt">
+        Your browser can't play this video here: <a href="videos/02-forward-kinematics.mp4">download the MP4</a>.
+      </video>
+      <p id="02-forward-kinematics-about" class="about">The Chapter 02 Jacobian velocity-ellipse widget on the course site. 32 s.
+        Narration: synthetic voice (Kokoro-82M, Apache 2.0).
+        <a href="https://autonomics-labs.github.io/arm-planning-is-not-magic/02_forward_kinematics/">Read chapter 02 on the course site</a> ·
+        <a href="videos/02-forward-kinematics.mp4" download>MP4, 702 kB</a> ·
+        <a href="videos/02-forward-kinematics.webm" download>WebM, 806 kB</a></p>
+      <details>
+        <summary>Transcript</summary>
+        <div class="narration">
+          <p>The Jacobian maps joint speeds to tool speeds: this ellipse.</p>
+          <p>Predict: straighten the elbow. Which way can the tool no longer move?</p>
+          <p>The ellipse flattens to a line: the tool can no longer move straight out.</p>
+          <p>The plain inverse asks nearly eleven radians per second. The UR5 allows about three.</p>
+          <p>Now raise the damping.</p>
+          <p>The joints stay slow, but the tool barely moves: bounded speed, lost accuracy.</p>
         </div>
       </details>
     </article>

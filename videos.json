@@ -37,6 +37,25 @@
   ]
  },
  {
+  "id": "02-forward-kinematics",
+  "chapter": "02",
+  "title": "The Jacobian: what the elbow singularity costs",
+  "course_page": "https://autonomics-labs.github.io/arm-planning-is-not-magic/02_forward_kinematics/",
+  "shows": "The Chapter 02 Jacobian velocity-ellipse widget on the course site",
+  "duration_s": 31.6,
+  "mp4_kb": 702,
+  "webm_kb": 806,
+  "status": "narrated",
+  "narration": [
+   "The Jacobian maps joint speeds to tool speeds: this ellipse.",
+   "Predict: straighten the elbow. Which way can the tool no longer move?",
+   "The ellipse flattens to a line: the tool can no longer move straight out.",
+   "The plain inverse asks nearly eleven radians per second. The UR5 allows about three.",
+   "Now raise the damping.",
+   "The joints stay slow, but the tool barely moves: bounded speed, lost accuracy."
+  ]
+ },
+ {
   "id": "03-ik-vs-planning",
   "chapter": "03",
   "title": "IK is not planning",

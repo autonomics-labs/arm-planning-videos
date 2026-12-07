@@ -15,6 +15,7 @@ captions and a full transcript.
 |---|---|---|---|
 | `00-start-here` | 00 Start here | `demos/00_start_here.py` in Meshcat, course v1.1.1 (the #86 capsule fix's scene) | 24 s |
 | `01-configuration-space` | 01 | the configuration-space twin widget | 26 s |
+| `02-forward-kinematics` | 02 | the Jacobian velocity-ellipse widget: what the elbow singularity costs | 32 s |
 | `03-ik-vs-planning` | 03 | the UR5 inverse-kinematics viewer: 8 IK branches for one tool pose | 33 s |
 | `04-collision-checking` | 04 | the collision-checking widget: a coarse edge check tunnels through a thin wall | 43 s |
 | `05-sampling-based-planning` | 05 | the sampling-planner widget: RRT and a narrow gap | 19 s |
@@ -22,7 +23,7 @@ captions and a full transcript.
 | `08-toppra` | 08 | the TOPP-RA timing widget | 36 s |
 
 Every number in the on-screen captions was read from the widget's own `getState()` (or demo 00's own output) while
-recording, not typed in. Chapters 02, 07, 09, and 10, plus the capstone, have no video yet; their scripts are ready.
+recording, not typed in. Chapters 07, 09, and 10, plus the capstone, have no video yet; their scripts are ready.
 
 ```
 site/index.html        the page (generated: python tools/build_index.py, from videos.json)

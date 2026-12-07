@@ -62,8 +62,8 @@ def page(videos: list) -> str:
     <h1>Course videos</h1>
     <p>Short narrated screen recordings of the course's demos and interactive widgets. Each one asks you to
       <strong>predict</strong> what will happen before it shows you, with timed captions.</p>
-    <p>Available now: chapters 00, 01, 03–06, and 08. Chapters 02, 07, 09, and 10, plus the capstone,
-      have no video yet.</p>
+    <p>Available now: chapters 00–06 and 08. Chapters 07, 09, and 10, plus the capstone, have no video
+      yet.</p>
   </header>
   <main id="videos">{"".join(article(v) for v in videos)}
   </main>

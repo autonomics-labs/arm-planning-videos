@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.708 line:60% position:81%,center size:33% align:center
+The Jacobian maps joint speeds to tool speeds: this ellipse.
+
+00:00:04.900 --> 00:00:08.619 line:60% position:81%,center size:33% align:center
+Predict: straighten the elbow. Which way can the tool no longer move?
+
+00:00:10.200 --> 00:00:13.821 line:60% position:81%,center size:33% align:center
+The ellipse flattens to a line: the tool can no longer move straight out.
+
+00:00:15.000 --> 00:00:20.371 line:60% position:81%,center size:33% align:center
+The plain inverse asks nearly eleven radians per second. The UR5 allows about three.
+
+00:00:21.000 --> 00:00:22.148 line:60% position:81%,center size:33% align:center
+Now raise the damping.
+
+00:00:25.100 --> 00:00:29.718 line:60% position:81%,center size:33% align:center
+The joints stay slow, but the tool barely moves: bounded speed, lost accuracy.
