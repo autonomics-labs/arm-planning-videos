@@ -16,6 +16,7 @@ REPO = "https://github.com/autonomics-labs/arm-planning-videos"
 
 def article(v: dict) -> str:
     vid, n = escape(v["id"]), escape(v["chapter"])
+    course_link_text = escape(v.get("course_link_text", f"Read chapter {v['chapter']} on the course site"))
     narration = "\n".join(f"          <p>{escape(line)}</p>" for line in v["narration"])
     return f"""
     <article id="{vid}" aria-labelledby="{vid}-title">
@@ -27,9 +28,9 @@ def article(v: dict) -> str:
         <track kind="captions" srclang="en" label="English" src="captions/{vid}.vtt">
         Your browser can't play this video here: <a href="videos/{vid}.mp4">download the MP4</a>.
       </video>
-      <p id="{vid}-about" class="about">{escape(v["shows"].capitalize())}. {v["duration_s"]:.0f} s.
+      <p id="{vid}-about" class="about">{escape(v["shows"])}. {v["duration_s"]:.0f} s.
         Narration: synthetic voice (Kokoro-82M, Apache 2.0).
-        <a href="{escape(v["course_page"])}">Read chapter {n} on the course site</a> ·
+        <a href="{escape(v["course_page"])}">{course_link_text}</a> ·
         <a href="videos/{vid}.mp4" download>MP4, {v["mp4_kb"]} kB</a> ·
         <a href="videos/{vid}.webm" download>WebM, {v["webm_kb"]} kB</a></p>
       <details>
@@ -51,7 +52,7 @@ def page(videos: list) -> str:
         content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Videos · Arm Planning Is Not Magic</title>
-  <meta name="description" content="Narrated screen recordings for the Arm Planning Is Not Magic course: one per chapter.">
+  <meta name="description" content="Narrated screen recordings of demos and interactive widgets for the Arm Planning Is Not Magic course.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -59,8 +60,10 @@ def page(videos: list) -> str:
   <header>
     <p class="kicker"><a href="{COURSE}">Arm Planning Is Not Magic</a></p>
     <h1>Course videos</h1>
-    <p>Short screen recordings of the course's demos and interactive widgets, one per chapter. Each one asks you to
-      <strong>predict</strong> what will happen before it shows you, with narration and timed WebVTT captions.</p>
+    <p>Short narrated screen recordings of the course's demos and interactive widgets. Each one asks you to
+      <strong>predict</strong> what will happen before it shows you, with timed captions.</p>
+    <p>Available now: chapters 00, 01, 03–06, and 08. Chapters 02, 07, 09, and 10, plus the capstone,
+      have no video yet.</p>
   </header>
   <main id="videos">{"".join(article(v) for v in videos)}
   </main>

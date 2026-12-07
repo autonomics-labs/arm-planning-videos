@@ -1,13 +1,13 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:01.549
+00:00:00.150 --> 00:00:01.549 line:60% position:81%,center size:33% align:center
 Raw RRT paths zig-zag.
 
-00:00:02.850 --> 00:00:06.731
+00:00:02.850 --> 00:00:06.731 line:60% position:81%,center size:33% align:center
 Fit a smooth B-spline with zero shortcuts: will it stay collision-free?
 
-00:00:08.200 --> 00:00:13.300
+00:00:08.200 --> 00:00:13.300 line:60% position:81%,center size:33% align:center
 No. A curve through every corner overshoots into the obstacle, so the re-check rejects it.
 
-00:00:21.650 --> 00:00:27.988
+00:00:21.650 --> 00:00:27.988 line:60% position:81%,center size:33% align:center
 Twenty shortcuts cut the path from 7.9 to 5.9 radians. Now the spline is valid.

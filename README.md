@@ -14,15 +14,15 @@ captions and a full transcript.
 | Video | Chapter | Shows | Length |
 |---|---|---|---|
 | `00-start-here` | 00 Start here | `demos/00_start_here.py` in Meshcat, course v1.1.1 (the #86 capsule fix's scene) | 24 s |
-| `01-configuration-space` | 01 | the `<cspace-twin>` widget | 26 s |
-| `03-ik-vs-planning` | 03 | the `<ur5-viewer>` widget: 8 IK branches for one tool pose | 33 s |
-| `04-collision-checking` | 04 | the `<edge-tunnel>` widget: a coarse edge check tunnels through a thin wall | 43 s |
-| `05-sampling-based-planning` | 05 | the `<planner-stepper>` widget: RRT and a narrow gap | 19 s |
-| `06-path-smoothing` | 06 | the `<path-smoothing>` widget | 29 s |
-| `08-toppra` | 08 | the `<toppra-phase-plane>` widget | 36 s |
+| `01-configuration-space` | 01 | the configuration-space twin widget | 26 s |
+| `03-ik-vs-planning` | 03 | the UR5 inverse-kinematics viewer: 8 IK branches for one tool pose | 33 s |
+| `04-collision-checking` | 04 | the collision-checking widget: a coarse edge check tunnels through a thin wall | 43 s |
+| `05-sampling-based-planning` | 05 | the sampling-planner widget: RRT and a narrow gap | 19 s |
+| `06-path-smoothing` | 06 | the path-smoothing widget | 29 s |
+| `08-toppra` | 08 | the TOPP-RA timing widget | 36 s |
 
 Every number in the on-screen captions was read from the widget's own `getState()` (or demo 00's own output) while
-recording, not typed in. Chapters 02, 07, 09, 10 and the capstone are scripted but not recorded yet.
+recording, not typed in. Chapters 02, 07, 09, and 10, plus the capstone, have no video yet; their scripts are ready.
 
 ```
 site/index.html        the page (generated: python tools/build_index.py, from videos.json)
@@ -42,7 +42,7 @@ play; GitHub Pages then streams them with HTTP range requests. The whole set is 
 ## Re-rendering or replacing narration
 
 1. Render audio against the time-aligned cue specs (or record a replacement track) and mux into both MP4 (`-c:a aac -b:a 96k -movflags +faststart`) and WebM (`-c:a libopus -b:a 64k`), normalised to `-16 LUFS` without clipping.
-2. Replace `site/captions/NN-*.vtt` with captions timed to the spoken narration.
+2. Replace `site/captions/NN-*.vtt` with captions timed to the spoken narration. For the six widget recordings, keep `line:60% position:81%,center size:33% align:center` on each cue: this places captions in the empty lower-right panel, clear of the widget controls and metrics. Demo 00 uses the default caption position.
 3. Update `videos.json` (`mp4_kb`, `webm_kb`, `narration`) and run `python3 tools/build_index.py` before committing. Pushing to `main` publishes the site (`.github/workflows/pages.yml`).
 
 Keep each file under GitHub Pages' 100 MB limit, and the whole site under 1 GB.

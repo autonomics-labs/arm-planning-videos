@@ -1,16 +1,16 @@
 WEBVTT
 
-00:00:00.200 --> 00:00:04.734
+00:00:00.200 --> 00:00:04.734 line:60% position:81%,center size:33% align:center
 IK asks: which joint angles put the UR5 tool on those target axes?
 
-00:00:05.700 --> 00:00:08.879
+00:00:05.700 --> 00:00:08.879 line:60% position:81%,center size:33% align:center
 Predict: how many different arm shapes reach this exact pose?
 
-00:00:12.000 --> 00:00:14.287
+00:00:12.000 --> 00:00:14.287 line:60% position:81%,center size:33% align:center
 Eight. Up to eight exact IK solutions.
 
-00:00:15.350 --> 00:00:21.324
+00:00:15.350 --> 00:00:21.324 line:60% position:81%,center size:33% align:center
 Shoulder left or right, elbow up or down, wrist flipped or not. Every branch hits zero millimetres.
 
-00:00:27.150 --> 00:00:31.192
+00:00:27.150 --> 00:00:31.192 line:60% position:81%,center size:33% align:center
 IK says where you can end up, not how to get there safely. That is planning.
