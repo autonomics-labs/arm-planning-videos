@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.953 line:60% position:81%,center size:33% align:center
+With feedforward, the arm stays within three hundredths of a degree.
+
+00:00:04.910 --> 00:00:07.937 line:60% position:81%,center size:33% align:center
+Predict: turn feedforward off. How much worse does it get?
+
+00:00:11.330 --> 00:00:14.938 line:60% position:81%,center size:33% align:center
+Sixteen times worse. Feedback only acts once there's an error.
+
+00:00:16.330 --> 00:00:17.990 line:60% position:81%,center size:33% align:center
+Now make the feedback much stiffer.
+
+00:00:21.160 --> 00:00:24.247 line:60% position:81%,center size:33% align:center
+Stiffer feedback helps: zero point one four degrees.
+
+00:00:26.370 --> 00:00:29.742 line:60% position:81%,center size:33% align:center
+Feedforward back on. Add thirty milliseconds of latency.
+
+00:00:31.360 --> 00:00:36.923 line:60% position:81%,center size:33% align:center
+Two point six degrees: the arm trails the plan by speed times delay. More gain doesn't fix that.

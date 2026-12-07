@@ -17,7 +17,7 @@
     <h1>Course videos</h1>
     <p>Short narrated screen recordings of the course's demos and interactive widgets. Each one asks you to
       <strong>predict</strong> what will happen before it shows you, with timed captions.</p>
-    <p>Available now: chapters 00–06 and 08. Chapters 07, 09, and 10, plus the capstone, have no video
+    <p>Available now: chapters 00–06, 08, and 10. Chapters 07 and 09, plus the capstone, have no video
       yet.</p>
   </header>
   <main id="videos">
@@ -216,6 +216,33 @@
           <p>From 2.2 seconds, double the speed limit: half the time?</p>
           <p>2.19 seconds. Almost no change. In the bend, acceleration caps the speed.</p>
           <p>Double acceleration instead: 1.7 seconds. Where the curves touch, that limit sets the pace.</p>
+        </div>
+      </details>
+    </article>
+    <article id="10-controllers-and-execution" aria-labelledby="10-controllers-and-execution-title">
+      <h2 id="10-controllers-and-execution-title"><span class="num">10</span> Feedforward, feedback, and the delay no gain fixes</h2>
+      <video controls preload="none" playsinline width="1280" height="720" poster="posters/10-controllers-and-execution.jpg"
+             aria-describedby="10-controllers-and-execution-about">
+        <source src="videos/10-controllers-and-execution.mp4" type="video/mp4">
+        <source src="videos/10-controllers-and-execution.webm" type="video/webm">
+        <track kind="captions" srclang="en" label="English" src="captions/10-controllers-and-execution.vtt">
+        Your browser can't play this video here: <a href="videos/10-controllers-and-execution.mp4">download the MP4</a>.
+      </video>
+      <p id="10-controllers-and-execution-about" class="about">The Chapter 10 tracking-controller widget on the course site, course v1.3.0. 38 s.
+        Narration: synthetic voice (Kokoro-82M, Apache 2.0).
+        <a href="https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/10_controllers_and_execution/">Read chapter 10 on the course site</a> ·
+        <a href="videos/10-controllers-and-execution.mp4" download>MP4, 906 kB</a> ·
+        <a href="videos/10-controllers-and-execution.webm" download>WebM, 1007 kB</a></p>
+      <details>
+        <summary>Transcript</summary>
+        <div class="narration">
+          <p>With feedforward, the arm stays within three hundredths of a degree.</p>
+          <p>Predict: turn feedforward off. How much worse does it get?</p>
+          <p>Sixteen times worse. Feedback only acts once there&#x27;s an error.</p>
+          <p>Now make the feedback much stiffer.</p>
+          <p>Stiffer feedback helps: zero point one four degrees.</p>
+          <p>Feedforward back on. Add thirty milliseconds of latency.</p>
+          <p>Two point six degrees: the arm trails the plan by speed times delay. More gain doesn&#x27;t fix that.</p>
         </div>
       </details>
     </article>

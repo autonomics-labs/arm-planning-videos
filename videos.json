@@ -141,5 +141,25 @@
    "2.19 seconds. Almost no change. In the bend, acceleration caps the speed.",
    "Double acceleration instead: 1.7 seconds. Where the curves touch, that limit sets the pace."
   ]
+ },
+ {
+  "id": "10-controllers-and-execution",
+  "chapter": "10",
+  "title": "Feedforward, feedback, and the delay no gain fixes",
+  "course_page": "https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/10_controllers_and_execution/",
+  "shows": "The Chapter 10 tracking-controller widget on the course site, course v1.3.0",
+  "duration_s": 37.9,
+  "mp4_kb": 906,
+  "webm_kb": 1007,
+  "status": "narrated",
+  "narration": [
+   "With feedforward, the arm stays within three hundredths of a degree.",
+   "Predict: turn feedforward off. How much worse does it get?",
+   "Sixteen times worse. Feedback only acts once there's an error.",
+   "Now make the feedback much stiffer.",
+   "Stiffer feedback helps: zero point one four degrees.",
+   "Feedforward back on. Add thirty milliseconds of latency.",
+   "Two point six degrees: the arm trails the plan by speed times delay. More gain doesn't fix that."
+  ]
  }
 ]
