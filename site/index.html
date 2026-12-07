@@ -17,8 +17,8 @@
     <h1>Course videos</h1>
     <p>Short narrated screen recordings of the course's demos and interactive widgets. Each one asks you to
       <strong>predict</strong> what will happen before it shows you, with timed captions.</p>
-    <p>Available now: chapters 00–06, 08, and 10. Chapters 07 and 09, plus the capstone, have no video
-      yet.</p>
+    <p>Available now: chapters 00–06, 08, and 10, plus optional chapter 11. Chapters 07 and 09, plus
+      the optional capstone, have no video yet.</p>
   </header>
   <main id="videos">
     <article id="00-start-here" aria-labelledby="00-start-here-title">
@@ -243,6 +243,32 @@
           <p>Stiffer feedback helps: zero point one four degrees.</p>
           <p>Feedforward back on. Add thirty milliseconds of latency.</p>
           <p>Two point six degrees: the arm trails the plan by speed times delay. More gain doesn&#x27;t fix that.</p>
+        </div>
+      </details>
+    </article>
+    <article id="11-constrained-motion" aria-labelledby="11-constrained-motion-title">
+      <h2 id="11-constrained-motion-title"><span class="num">11</span> Constrained motion: keep the cup upright (optional)</h2>
+      <video controls preload="none" playsinline width="1280" height="720" poster="posters/11-constrained-motion.jpg"
+             aria-describedby="11-constrained-motion-about">
+        <source src="videos/11-constrained-motion.mp4" type="video/mp4">
+        <source src="videos/11-constrained-motion.webm" type="video/webm">
+        <track kind="captions" srclang="en" label="English" src="captions/11-constrained-motion.vtt">
+        Your browser can't play this video here: <a href="videos/11-constrained-motion.mp4">download the MP4</a>.
+      </video>
+      <p id="11-constrained-motion-about" class="about">Optional material. Demo 11&#x27;s straight tool lines A and D in the Meshcat viewer, course v1.3.0. 39 s.
+        Narration: synthetic voice (Kokoro-82M, Apache 2.0).
+        <a href="https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/11_constrained_motion/">Read chapter 11 on the course site</a> ·
+        <a href="videos/11-constrained-motion.mp4" download>MP4, 1000 kB</a> ·
+        <a href="videos/11-constrained-motion.webm" download>WebM, 989 kB</a></p>
+      <details>
+        <summary>Transcript</summary>
+        <div class="narration">
+          <p>Optional chapter eleven: keep a cup upright along a straight tool line.</p>
+          <p>IK every five millimetres. The whole line completes, cup upright.</p>
+          <p>Predict: reach farther out. Do small tool steps still mean small joint steps?</p>
+          <p>Near full reach, the elbow straightens. The same tool steps demand more and more joint motion.</p>
+          <p>Seventy-seven percent. The next step would exceed the joint-jump guard.</p>
+          <p>Keep the guard. Stop short, change the tool orientation, or move the line.</p>
         </div>
       </details>
     </article>

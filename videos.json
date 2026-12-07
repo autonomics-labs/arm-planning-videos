@@ -161,5 +161,25 @@
    "Feedforward back on. Add thirty milliseconds of latency.",
    "Two point six degrees: the arm trails the plan by speed times delay. More gain doesn't fix that."
   ]
+ },
+ {
+  "id": "11-constrained-motion",
+  "chapter": "11",
+  "title": "Constrained motion: keep the cup upright (optional)",
+  "optional": true,
+  "course_page": "https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/11_constrained_motion/",
+  "shows": "Demo 11's straight tool lines A and D in the Meshcat viewer, course v1.3.0",
+  "duration_s": 38.6,
+  "mp4_kb": 1000,
+  "webm_kb": 989,
+  "status": "narrated",
+  "narration": [
+   "Optional chapter eleven: keep a cup upright along a straight tool line.",
+   "IK every five millimetres. The whole line completes, cup upright.",
+   "Predict: reach farther out. Do small tool steps still mean small joint steps?",
+   "Near full reach, the elbow straightens. The same tool steps demand more and more joint motion.",
+   "Seventy-seven percent. The next step would exceed the joint-jump guard.",
+   "Keep the guard. Stop short, change the tool orientation, or move the line."
+  ]
  }
 ]

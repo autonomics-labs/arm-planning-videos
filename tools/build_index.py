@@ -17,6 +17,7 @@ REPO = "https://github.com/autonomics-labs/arm-planning-videos"
 def article(v: dict) -> str:
     vid, n = escape(v["id"]), escape(v["chapter"])
     course_link_text = escape(v.get("course_link_text", f"Read chapter {v['chapter']} on the course site"))
+    optional_label = "Optional material. " if v.get("optional") else ""
     narration = "\n".join(f"          <p>{escape(line)}</p>" for line in v["narration"])
     return f"""
     <article id="{vid}" aria-labelledby="{vid}-title">
@@ -28,7 +29,7 @@ def article(v: dict) -> str:
         <track kind="captions" srclang="en" label="English" src="captions/{vid}.vtt">
         Your browser can't play this video here: <a href="videos/{vid}.mp4">download the MP4</a>.
       </video>
-      <p id="{vid}-about" class="about">{escape(v["shows"])}. {v["duration_s"]:.0f} s.
+      <p id="{vid}-about" class="about">{optional_label}{escape(v["shows"])}. {v["duration_s"]:.0f} s.
         Narration: synthetic voice (Kokoro-82M, Apache 2.0).
         <a href="{escape(v["course_page"])}">{course_link_text}</a> ·
         <a href="videos/{vid}.mp4" download>MP4, {v["mp4_kb"]} kB</a> ·
@@ -62,8 +63,8 @@ def page(videos: list) -> str:
     <h1>Course videos</h1>
     <p>Short narrated screen recordings of the course's demos and interactive widgets. Each one asks you to
       <strong>predict</strong> what will happen before it shows you, with timed captions.</p>
-    <p>Available now: chapters 00–06, 08, and 10. Chapters 07 and 09, plus the capstone, have no video
-      yet.</p>
+    <p>Available now: chapters 00–06, 08, and 10, plus optional chapter 11. Chapters 07 and 09, plus
+      the optional capstone, have no video yet.</p>
   </header>
   <main id="videos">{"".join(article(v) for v in videos)}
   </main>

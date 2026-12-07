@@ -22,9 +22,12 @@ captions and a full transcript.
 | `06-path-smoothing` | 06 | the path-smoothing widget | 29 s |
 | `08-toppra` | 08 | the TOPP-RA timing widget | 36 s |
 | `10-controllers-and-execution` | 10 | the tracking-controller widget: feedforward, stiffer feedback, and latency | 38 s |
+| `11-constrained-motion` | 11 (optional) | Meshcat: cup upright on line A; the joint-step guard stops line D | 39 s |
 
-Every number in the on-screen captions was read from the widget's own `getState()` (or demo 00's own output) while
-recording, not typed in. Chapters 07 and 09, plus the capstone, have no video yet; their scripts are ready.
+Chapter 11 is optional material. The course’s main path ends at chapter 10.
+
+Every number in the on-screen captions was read from the widget's own `getState()` or the recorded demo’s own
+paths and output while recording, not typed in. Chapters 07 and 09, plus the capstone, have no video yet; their scripts are ready.
 
 ```
 site/index.html        the page (generated: python tools/build_index.py, from videos.json)
@@ -39,12 +42,12 @@ videos.json            title, chapter link, length, sizes, status and transcript
 
 The page has no scripts, no cookies, no analytics and no third-party requests; its Content-Security-Policy allows
 only this site. Videos use `preload="none"`, so nothing but the poster images downloads until a reader presses
-play; GitHub Pages then streams them with HTTP range requests. The whole site is under 16 MB.
+play; GitHub Pages then streams them with HTTP range requests. The whole site is under 18 MB.
 
 ## Re-rendering or replacing narration
 
 1. Render audio against the time-aligned cue specs (or record a replacement track) and mux into both MP4 (`-c:a aac -b:a 96k -movflags +faststart`) and WebM (`-c:a libopus -b:a 64k`), normalised to `-16 LUFS` without clipping.
-2. Replace `site/captions/NN-*.vtt` with captions timed to the spoken narration. For the widget recordings, keep `line:60% position:81%,center size:33% align:center` on each cue: this places captions in the empty lower-right panel, clear of the widget controls and metrics. Demo 00 uses the default caption position.
+2. Replace `site/captions/NN-*.vtt` with captions timed to the spoken narration. For recordings with a side panel, keep `line:60% position:81%,center size:33% align:center` on each cue: this places captions in the empty lower-right panel, clear of the widget controls and metrics. Demo 00 uses the default caption position.
 3. Update `videos.json` (`mp4_kb`, `webm_kb`, `narration`) and run `python3 tools/build_index.py` before committing. Pushing to `main` publishes the site (`.github/workflows/pages.yml`).
 
 Keep each file under GitHub Pages' 100 MB limit, and the whole site under 1 GB.
