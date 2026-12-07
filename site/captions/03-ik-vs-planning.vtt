@@ -1,0 +1,40 @@
+WEBVTT
+
+NOTE The on-screen text of this silent recording (PREDICT card and captions), at the moment
+each appears. When the voice is recorded, replace this with captions of the narration.
+
+00:00:00.200 --> 00:00:05.510
+The UR5 and a target pose for its tool (the axes).
+
+00:00:05.510 --> 00:00:11.830
+Predict: how many different arms put the tool exactly on the axes? Then show the ghosts.
+
+00:00:11.830 --> 00:00:15.010
+8 different arms put the tool on the same pose.
+
+00:00:15.010 --> 00:00:16.610
+Branch 1 of 8: same tool pose, different joint angles.
+
+00:00:16.610 --> 00:00:18.190
+Branch 2 of 8: same tool pose, different joint angles.
+
+00:00:18.190 --> 00:00:19.780
+Branch 3 of 8: same tool pose, different joint angles.
+
+00:00:19.780 --> 00:00:21.360
+Branch 4 of 8: same tool pose, different joint angles.
+
+00:00:21.360 --> 00:00:22.950
+Branch 5 of 8: same tool pose, different joint angles.
+
+00:00:22.950 --> 00:00:24.510
+Branch 6 of 8: same tool pose, different joint angles.
+
+00:00:24.510 --> 00:00:26.090
+Branch 7 of 8: same tool pose, different joint angles.
+
+00:00:26.090 --> 00:00:26.990
+Branch 8 of 8: same tool pose, different joint angles.
+
+00:00:26.990 --> 00:00:32.733
+IK answers “which arm shapes reach this pose?”. It says nothing about how to get there: that is planning.

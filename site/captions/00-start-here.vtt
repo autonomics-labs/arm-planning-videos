@@ -1,0 +1,22 @@
+WEBVTT
+
+NOTE The on-screen text of this silent recording (PREDICT card and captions), at the moment
+each appears. When the voice is recorded, replace this with captions of the narration.
+
+00:00:00.000 --> 00:00:01.010
+A UR5 and three obstacles. The arm must turn 90° at the base, from the cyan marker to the yellow one.
+
+00:00:01.010 --> 00:00:04.060
+Predict: The straight joint-space path is blocked. Will the arm swing over the obstacles, under them, or around?
+
+00:00:04.060 --> 00:00:06.560
+RRT-Connect found a path in 0.04s.
+
+00:00:06.560 --> 00:00:09.070
+Shortcut and smoothed: the 229-waypoint raw path becomes one smooth curve (resampled at 100 points). Orange: where the tool goes.
+
+00:00:09.070 --> 00:00:19.270
+TOPP-RA times it under the UR5's limits: 6.23s. Now executing (at 0.75× speed).
+
+00:00:19.270 --> 00:00:23.700
+Every stage you just watched has its own chapter: C-space, collision checking, RRT, smoothing, timing.

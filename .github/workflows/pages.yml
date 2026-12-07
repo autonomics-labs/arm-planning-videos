@@ -1,0 +1,55 @@
+name: Pages
+
+# Publishes site/ as it is (videos, posters, captions, index.html) to
+#   https://autonomics-labs.github.io/arm-planning-videos/
+# No build step: tools/build_index.py is run by hand when videos.json changes, and its output is committed.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: index.html is up to date with videos.json
+        run: |
+          python3 tools/build_index.py
+          git diff --exit-code site/index.html
+
+      - name: Every file the page names exists, and nothing is over Pages' 100 MB limit
+        run: |
+          missing=0
+          for f in $(grep -oE '(videos|posters|captions)/[A-Za-z0-9._-]+' site/index.html | sort -u); do
+            [ -f "site/$f" ] || { echo "::error::site/$f is missing"; missing=1; }
+          done
+          find site -type f -size +100M -exec echo "::error::{} is over 100 MB" \; -exec false {} + || missing=1
+          exit $missing
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    needs: site
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write     # publish to GitHub Pages
+      id-token: write  # prove the deployment comes from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

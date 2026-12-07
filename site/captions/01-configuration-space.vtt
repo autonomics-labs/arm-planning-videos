@@ -1,0 +1,16 @@
+WEBVTT
+
+NOTE The on-screen text of this silent recording (PREDICT card and captions), at the moment
+each appears. When the voice is recorded, replace this with captions of the narration.
+
+00:00:00.200 --> 00:00:03.710
+Left: the arm and two disks in the workspace.Right: every (θ₁, θ₂) that collides, in orange.
+
+00:00:03.710 --> 00:00:09.020
+Predict: Drag Obstacle 1 straight toward the black base at (0, 0). Which vanish first: all θ₁ values, or all θ₂ values?
+
+00:00:09.020 --> 00:00:19.050
+Dragging Obstacle 1 toward the base…
+
+00:00:19.050 --> 00:00:25.567
+The orange columns widen until they fill the plot: once the first link hits, no elbow angle θ₂ helps. An obstacle on the base forbids every configuration.

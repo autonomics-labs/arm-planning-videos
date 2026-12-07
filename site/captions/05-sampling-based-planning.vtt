@@ -1,0 +1,10 @@
+WEBVTT
+
+NOTE The on-screen text of this silent recording (PREDICT card and captions), at the moment
+each appears. When the voice is recorded, replace this with captions of the narration.
+
+00:00:01.190 --> 00:00:12.820
+Predict: Two disks sit close together, with a thin gap between them. Predict: will RRT's path squeeze through the gap, and will it need more collision checks than with one disk? Run a few seeds and read the outcome line.
+
+00:00:12.820 --> 00:00:19.033
+43 tree nodes, 242 collision checks (seed 1).Through the gap: no, the path goes around both disks.

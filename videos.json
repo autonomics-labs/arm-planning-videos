@@ -1,0 +1,134 @@
+[
+ {
+  "id": "00-start-here",
+  "chapter": "00",
+  "title": "Start here: plan, smooth, time, execute",
+  "course_page": "https://autonomics-labs.github.io/arm-planning-is-not-magic/00_setup/",
+  "shows": "demos/00_start_here.py running in the Meshcat viewer, course v1.1.1",
+  "duration_s": 23.7,
+  "mp4_kb": 219,
+  "webm_kb": 247,
+  "status": "silent draft — narration coming",
+  "narration": [
+   "This is the whole course in one run. A robot arm, three obstacles, and a job: turn ninety degrees at the base.",
+   "The straight path between those two poses goes right through the slab. Before you watch: will the arm swing over it, under it, or around it? Say it out loud.",
+   "A sampling planner found a way in a fraction of a second. The orange line is where the tool will go.",
+   "The raw path zig-zags, so it gets shortcut and smoothed into one curve, and checked again for collisions.",
+   "Then a time-optimal algorithm decides how fast each part can go without breaking the motors' speed and acceleration limits. Now the arm moves. Was your prediction right?",
+   "Run it again and the duration changes, even though the planner is seeded. The smoothing step picks random shortcuts. That randomness is a feature, and chapters five and six explain why.",
+   "Every stage you just watched has its own chapter. You can start reading right now, no install, or set it up in about a minute."
+  ]
+ },
+ {
+  "id": "01-configuration-space",
+  "chapter": "01",
+  "title": "Configuration space: where obstacles really live",
+  "course_page": "https://autonomics-labs.github.io/arm-planning-is-not-magic/01_configuration_space/",
+  "shows": "the <cspace-twin> widget on the course site",
+  "duration_s": 25.6,
+  "mp4_kb": 304,
+  "webm_kb": 369,
+  "status": "silent draft — narration coming",
+  "narration": [
+   "Here is a two-link arm and two round obstacles. On the right is the same scene in configuration space: every pair of joint angles that would hit something is orange.",
+   "One dot on the right is the whole arm on the left. Planners search over these dots, not over positions of the hand.",
+   "Now I'll drag one obstacle straight toward the base. Predict: what disappears first, whole columns or whole rows?",
+   "Watch the right side. Whole columns go orange: for those shoulder angles, no elbow angle helps, because the first link itself hits the disk.",
+   "With the obstacle on the base, every configuration is forbidden. A small obstacle in the wrong place can leave a planner nowhere to go.",
+   "Try it yourself on the chapter page. Then the notebook shows the same thing on a grid, with numbers."
+  ]
+ },
+ {
+  "id": "03-ik-vs-planning",
+  "chapter": "03",
+  "title": "IK is not planning",
+  "course_page": "https://autonomics-labs.github.io/arm-planning-is-not-magic/03_ik_vs_planning/",
+  "shows": "the <ur5-viewer> widget on the course site",
+  "duration_s": 32.7,
+  "mp4_kb": 645,
+  "webm_kb": 798,
+  "status": "silent draft — narration coming",
+  "narration": [
+   "Inverse kinematics goes the other way: here is where I want the tool. Which joint angles put it there?",
+   "Before I show you: how many different arm shapes do you think can put the tool exactly here? One? Two?",
+   "Eight. The UR5 has up to eight exact solutions for one pose: shoulder left or right, elbow up or down, wrist flipped or not.",
+   "Every one of them puts the tool on the target to within a fraction of a millimetre. They are all correct answers.",
+   "But IK only tells you where you could end up. It says nothing about getting there without hitting anything. That is planning.",
+   "And to plan, you first need to know when an arm is in collision. That's next."
+  ]
+ },
+ {
+  "id": "04-collision-checking",
+  "chapter": "04",
+  "title": "Collision checking and tunnelling",
+  "course_page": "https://autonomics-labs.github.io/arm-planning-is-not-magic/04_collision_checking/",
+  "shows": "the <edge-tunnel> widget on the course site",
+  "duration_s": 42.7,
+  "mp4_kb": 947,
+  "webm_kb": 723,
+  "status": "silent draft — narration coming",
+  "narration": [
+   "A planner connects configurations with straight edges, and has to check each edge for collisions. It can't check every point, so it samples.",
+   "Here, one check every half radian, along an edge about two radians long, past a thin round obstacle seven and a half centimetres in radius. Predict: does it notice it?",
+   "It doesn't. Every sample is free, but between two samples the arm passes straight through the wall. That's called tunnelling, and the edge is wrongly called valid.",
+   "Shrink the step and the samples catch it. Now the order matters: checking front to back found it in four checks here, bisection took seven.",
+   "At a finer step, bisection wins: seven checks against eleven. Neither order always wins. It depends on where the wall sits along the edge.",
+   "The chapter shows how the course models the arm as capsules, and why a too-coarse step is the classic way a planner walks through a wall."
+  ]
+ },
+ {
+  "id": "05-sampling-based-planning",
+  "chapter": "05",
+  "title": "RRT and a narrow passage",
+  "course_page": "https://autonomics-labs.github.io/arm-planning-is-not-magic/05_sampling_based_planning/",
+  "shows": "the <planner-stepper> widget on the course site",
+  "duration_s": 19.0,
+  "mp4_kb": 253,
+  "webm_kb": 315,
+  "status": "silent draft — narration coming",
+  "narration": [
+   "RRT grows a tree of random samples from the start until a branch reaches the goal.",
+   "Two obstacles, with a thin gap between them. Predict: will the path squeeze through the gap? And will it cost more collision checks than one big disk?",
+   "Watch the tree. It spreads into the big empty regions first, because that's where most random samples land.",
+   "It went around. A narrow passage only slows RRT down when it's the only way through. Here there was an easier way.",
+   "Try the other buttons on the page: aim every sample at the goal, or take huge steps, and predict first."
+  ]
+ },
+ {
+  "id": "06-path-smoothing",
+  "chapter": "06",
+  "title": "Shortcut first, then fit the curve",
+  "course_page": "https://autonomics-labs.github.io/arm-planning-is-not-magic/06_path_smoothing/",
+  "shows": "the <path-smoothing> widget on the course site",
+  "duration_s": 28.7,
+  "mp4_kb": 630,
+  "webm_kb": 566,
+  "status": "silent draft — narration coming",
+  "narration": [
+   "Raw RRT paths are jagged: they wander, because the samples were random.",
+   "The obvious fix is to fit a smooth curve through all the waypoints. Predict: will that curve stay clear of the obstacles?",
+   "No. A curve through every zig-zag overshoots into the obstacles. The re-check catches it, and the arm falls back to the straight-line path.",
+   "So shortcut first: try to join two waypoints directly, and keep the shortcut if it's collision-free. Twenty tries cut the path from 7.9 to 5.9 radians, and now the curve through it is valid.",
+   "Shortcut, then smooth, then check again. That order is the whole trick.",
+   "The chapter shows why the re-check is not optional, and how few shortcut passes you actually need."
+  ]
+ },
+ {
+  "id": "08-toppra",
+  "chapter": "08",
+  "title": "TOPP-RA: which limit sets the time?",
+  "course_page": "https://autonomics-labs.github.io/arm-planning-is-not-magic/08_toppra/",
+  "shows": "the <toppra-phase-plane> widget on the course site",
+  "duration_s": 36.2,
+  "mp4_kb": 927,
+  "webm_kb": 710,
+  "status": "silent draft — narration coming",
+  "narration": [
+   "TOPP-RA finds the fastest way along a fixed path without breaking any joint's limits. This plot shows how fast it goes at every point of the path.",
+   "With a speed limit of 1 and an acceleration limit of 2, this path takes 2.2 seconds. Predict: double the speed limit, half the time?",
+   "2.19 seconds. Almost nothing. On this path the speed limit was hardly ever the one in charge.",
+   "Put it back and double the acceleration limit instead: 1.7 seconds. In the bend, the acceleration limit caps the speed, and the speed limit can't help there.",
+   "Wherever the fastest curve touches the limit curve, that limit is the one that matters. That's how you read a phase plane."
+  ]
+ }
+]
