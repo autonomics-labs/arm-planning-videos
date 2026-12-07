@@ -31,7 +31,7 @@ jobs:
       - name: Every file the page names exists, and nothing is over Pages' 100 MB limit
         run: |
           missing=0
-          for f in $(grep -oE '(videos|posters|captions)/[A-Za-z0-9._-]+' site/index.html | sort -u); do
+          for f in $(grep -oE '(src|href|poster)="(videos|posters|captions)/[^"]+"' site/index.html | cut -d'"' -f2 | sort -u); do
             [ -f "site/$f" ] || { echo "::error::site/$f is missing"; missing=1; }
           done
           find site -type f -size +100M -exec echo "::error::{} is over 100 MB" \; -exec false {} + || missing=1
