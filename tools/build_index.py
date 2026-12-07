@@ -1,24 +1,91 @@
-"""Write site/index.html from videos.json. Standard library only; run it after changing videos.json:
+"""Write site/index.html and site/transcripts/*.txt from videos.json and site/captions/*.vtt.
+
+Standard library only; run it after changing videos.json or WebVTT captions:
 
     python tools/build_index.py
 
 The page has no scripts, no cookies and nothing from other servers (its Content-Security-Policy says so). Videos
 load only when played (preload="none"); the poster frame shows until then.
 """
+import html
 import json
+import re
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 COURSE = "https://autonomics-labs.github.io/arm-planning-is-not-magic/"
 REPO = "https://github.com/autonomics-labs/arm-planning-videos"
+PARAGRAPH_GAP_SECONDS = 1.4
+
+_CUE_TIMING = re.compile(r"^(\S+)\s+-->\s+(\S+)")
+_VTT_TAG = re.compile(r"<[^>]+>")
 
 
-def article(v: dict) -> str:
+def _parse_vtt_timestamp(raw: str) -> float:
+    """Convert a WebVTT timestamp (MM:SS.mmm or HH:MM:SS.mmm) to seconds."""
+    parts = raw.split(":")
+    if len(parts) == 2:
+        return int(parts[0]) * 60 + float(parts[1])
+    if len(parts) == 3:
+        return int(parts[0]) * 3600 + int(parts[1]) * 60 + float(parts[2])
+    raise ValueError(f"Unsupported WebVTT timestamp: {raw!r}")
+
+
+def vtt_to_paragraphs(vtt_text: str, gap_threshold: float = PARAGRAPH_GAP_SECONDS) -> list[str]:
+    """Parse WebVTT caption cues and group them into cleaned readable paragraphs."""
+    normalized = vtt_text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
+    blocks = re.split(r"\n{2,}", normalized.strip())
+    paragraphs: list[str] = []
+    current: list[str] = []
+    prev_end: float | None = None
+
+    for block in blocks:
+        lines = [line.strip() for line in block.splitlines() if line.strip()]
+        if not lines or lines[0].startswith(("WEBVTT", "NOTE", "STYLE", "REGION")):
+            continue
+        timing_idx = next((i for i, line in enumerate(lines) if "-->" in line), None)
+        if timing_idx is None:
+            continue
+        match = _CUE_TIMING.match(lines[timing_idx])
+        if match is None:
+            continue
+        start = _parse_vtt_timestamp(match.group(1))
+        end = _parse_vtt_timestamp(match.group(2))
+        cue = " ".join(lines[timing_idx + 1 :])
+        cue = html.unescape(_VTT_TAG.sub("", cue))
+        cue = " ".join(cue.split())
+        if not cue:
+            continue
+        if prev_end is not None and (start - prev_end) >= gap_threshold and current:
+            paragraphs.append(" ".join(current))
+            current = []
+        if not current or current[-1] != cue:
+            current.append(cue)
+        prev_end = end
+
+    if current:
+        paragraphs.append(" ".join(current))
+    return paragraphs
+
+
+def format_transcript_txt(v: dict, paragraphs: list[str]) -> str:
+    """Format a standalone UTF-8 plain-text transcript for one video."""
+    optional_label = "Optional material. " if v.get("optional") else ""
+    header = [
+        f"{v['chapter']} — {v['title']}",
+        f"{optional_label}{v['shows']} ({v['duration_s']:.0f} s).",
+        f"Course page: {v['course_page']}",
+        "Narration: synthetic voice (Kokoro-82M, Apache 2.0). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).",
+    ]
+    return "\n".join(header) + "\n\n" + "\n\n".join(paragraphs) + "\n"
+
+
+def article(v: dict, paragraphs: list[str], txt_bytes: int) -> str:
     vid, n = escape(v["id"]), escape(v["chapter"])
     course_link_text = escape(v.get("course_link_text", f"Read chapter {v['chapter']} on the course site"))
     optional_label = "Optional material. " if v.get("optional") else ""
-    narration = "\n".join(f"          <p>{escape(line)}</p>" for line in v["narration"])
+    narration = "\n".join(f"          <p>{escape(para)}</p>" for para in paragraphs)
     return f"""
     <article id="{vid}" aria-labelledby="{vid}-title">
       <h2 id="{vid}-title"><span class="num">{n}</span> {escape(v["title"])}</h2>
@@ -32,6 +99,7 @@ def article(v: dict) -> str:
       <p id="{vid}-about" class="about">{optional_label}{escape(v["shows"])}. {v["duration_s"]:.0f} s.
         Narration: synthetic voice (Kokoro-82M, Apache 2.0).
         <a href="{escape(v["course_page"])}">{course_link_text}</a> ·
+        <a href="transcripts/{vid}.txt">Plain-text transcript, {txt_bytes} B</a> ·
         <a href="videos/{vid}.mp4" download>MP4, {v["mp4_kb"]} kB</a> ·
         <a href="videos/{vid}.webm" download>WebM, {v["webm_kb"]} kB</a></p>
       <details>
@@ -43,7 +111,7 @@ def article(v: dict) -> str:
     </article>"""
 
 
-def page(videos: list) -> str:
+def page(videos: list, transcripts: dict[str, tuple[list[str], int]]) -> str:
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -62,11 +130,11 @@ def page(videos: list) -> str:
     <p class="kicker"><a href="{COURSE}">Arm Planning Is Not Magic</a></p>
     <h1>Course videos</h1>
     <p>Short narrated screen recordings of the course's demos and interactive widgets. Each one asks you to
-      <strong>predict</strong> what will happen before it shows you, with timed captions.</p>
+      <strong>predict</strong> what will happen before it shows you, with timed captions and plain-text transcripts.</p>
     <p>Available now: chapters 00–06, 08, and 10, plus optional chapter 11 and the optional capstone.
       Chapters 07 and 09 have no video yet.</p>
   </header>
-  <main id="videos">{"".join(article(v) for v in videos)}
+  <main id="videos">{"".join(article(v, *transcripts[v["id"]]) for v in videos)}
   </main>
   <footer>
     <p>No cookies, no analytics, no third-party requests: videos load from this site only when you press play.</p>
@@ -83,8 +151,25 @@ def page(videos: list) -> str:
 
 def main() -> None:
     videos = json.loads((ROOT / "videos.json").read_text(encoding="utf-8"))
-    (ROOT / "site" / "index.html").write_text(page(videos), encoding="utf-8")
-    print(f"Wrote site/index.html ({len(videos)} videos)")
+    transcripts_dir = ROOT / "site" / "transcripts"
+    transcripts_dir.mkdir(parents=True, exist_ok=True)
+    expected_files = {f"{v['id']}.txt" for v in videos}
+    for stale in transcripts_dir.glob("*.txt"):
+        if stale.name not in expected_files:
+            stale.unlink()
+
+    transcripts: dict[str, tuple[list[str], int]] = {}
+    for v in videos:
+        vid = v["id"]
+        vtt_path = ROOT / "site" / "captions" / f"{vid}.vtt"
+        paragraphs = vtt_to_paragraphs(vtt_path.read_text(encoding="utf-8"))
+        txt = format_transcript_txt(v, paragraphs)
+        txt_path = transcripts_dir / f"{vid}.txt"
+        txt_path.write_text(txt, encoding="utf-8")
+        transcripts[vid] = (paragraphs, len(txt.encode("utf-8")))
+
+    (ROOT / "site" / "index.html").write_text(page(videos, transcripts), encoding="utf-8")
+    print(f"Wrote site/index.html and {len(videos)} transcripts")
 
 
 if __name__ == "__main__":

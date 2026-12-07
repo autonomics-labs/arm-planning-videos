@@ -23,15 +23,19 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: index.html is up to date with videos.json
+      - name: index.html and transcripts are up to date with videos.json and captions
         run: |
           python3 tools/build_index.py
-          git diff --exit-code site/index.html
+          git diff --exit-code site/index.html site/transcripts/
+          test -z "$(git status --porcelain site/index.html site/transcripts/)"
+
+      - name: Transcript checks pass
+        run: python3 -m unittest discover -s tests -v
 
       - name: Every file the page names exists, and nothing is over Pages' 100 MB limit
         run: |
           missing=0
-          for f in $(grep -oE '(src|href|poster)="(videos|posters|captions)/[^"]+"' site/index.html | cut -d'"' -f2 | sort -u); do
+          for f in $(grep -oE '(src|href|poster)="(videos|posters|captions|transcripts)/[^"]+"' site/index.html | cut -d'"' -f2 | sort -u); do
             [ -f "site/$f" ] || { echo "::error::site/$f is missing"; missing=1; }
           done
           find site -type f -size +100M -exec echo "::error::{} is over 100 MB" \; -exec false {} + || missing=1

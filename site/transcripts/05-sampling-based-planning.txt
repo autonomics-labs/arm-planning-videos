@@ -1,0 +1,8 @@
+05 — RRT and a narrow passage
+The Chapter 05 sampling-planner widget on the course site (19 s).
+Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/05_sampling_based_planning/
+Narration: synthetic voice (Kokoro-82M, Apache 2.0). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
+
+Two disks with a thin gap. Predict: will RRT squeeze through?
+
+Watch the tree spread into the wide open space first. No: forty-three nodes, two hundred forty-two checks, and it went around both disks.

@@ -1,0 +1,14 @@
+Capstone — Pick, carry, place (optional)
+Optional material. The capstone reference solution in the Meshcat viewer, public scene seed 0, course v1.3.0 (42 s).
+Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/capstone/
+Narration: synthetic voice (Kokoro-82M, Apache 2.0). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
+
+Optional capstone: pick a cup off a shelf, then place it on a table. The reference passes. Predict: does collision-free also mean spill-free?
+
+Choose a grasp and approach straight. The held cup joins the collision model.
+
+Plan the transfer, then time and track it. All seven stages complete.
+
+The referee says valid on this public scene. Yet the cup tips a hundred and six degrees.
+
+No-spill needs every variant within ten degrees. Keeping it upright is chapter eleven's challenge.

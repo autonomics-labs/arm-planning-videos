@@ -1,0 +1,14 @@
+10 — Feedforward, feedback, and the delay no gain fixes
+The Chapter 10 tracking-controller widget on the course site, course v1.3.0 (38 s).
+Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/10_controllers_and_execution/
+Narration: synthetic voice (Kokoro-82M, Apache 2.0). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
+
+With feedforward, the arm stays within three hundredths of a degree. Predict: turn feedforward off. How much worse does it get?
+
+Sixteen times worse. Feedback only acts once there's an error. Now make the feedback much stiffer.
+
+Stiffer feedback helps: zero point one four degrees.
+
+Feedforward back on. Add thirty milliseconds of latency.
+
+Two point six degrees: the arm trails the plan by speed times delay. More gain doesn't fix that.

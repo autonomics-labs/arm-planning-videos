@@ -1,0 +1,12 @@
+04 — Collision checking and tunnelling
+The Chapter 04 collision-checking widget on the course site (43 s).
+Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/04_collision_checking/
+Narration: synthetic voice (Kokoro-82M, Apache 2.0). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
+
+A planner checks straight edges by sampling. Checking every half radian, do the samples catch this thin wall?
+
+No. Every sample is free, yet the arm sweeps straight through the wall. That is tunnelling.
+
+Shrink the step to 0.20 radians: sequential checking catches it in four checks. Bisection takes seven checks here.
+
+At 0.05 radians: bisection seven, sequential eleven. Neither always wins.

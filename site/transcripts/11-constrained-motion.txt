@@ -1,0 +1,12 @@
+11 — Constrained motion: keep the cup upright (optional)
+Optional material. Demo 11's straight tool lines A and D in the Meshcat viewer, course v1.3.0 (39 s).
+Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/11_constrained_motion/
+Narration: synthetic voice (Kokoro-82M, Apache 2.0). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
+
+Optional chapter eleven: keep a cup upright along a straight tool line. IK every five millimetres. The whole line completes, cup upright.
+
+Predict: reach farther out. Do small tool steps still mean small joint steps? Near full reach, the elbow straightens. The same tool steps demand more and more joint motion.
+
+Seventy-seven percent. The next step would exceed the joint-jump guard.
+
+Keep the guard. Stop short, change the tool orientation, or move the line.

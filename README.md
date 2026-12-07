@@ -31,11 +31,12 @@ Every number in the on-screen captions was read from the widget's own `getState(
 paths and output while recording, not typed in. Chapters 07 and 09 have no video yet; their scripts are ready.
 
 ```
-site/index.html        the page (generated: python tools/build_index.py, from videos.json)
+site/index.html        the page (generated: python tools/build_index.py, from videos.json and site/captions/)
 site/style.css
 site/videos/           NN-name.mp4 (H.264 + AAC, 1280x720, 30 fps, faststart) and NN-name.webm (VP9 + Opus)
 site/posters/          one frame per video, shown until it plays
 site/captions/         WebVTT: timed captions matching the spoken narration
+site/transcripts/      plain-text transcripts cleaned into paragraphs from site/captions/*.vtt
 videos.json            title, chapter link, length, sizes, status and transcript of each video
 ```
 
