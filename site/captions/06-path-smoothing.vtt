@@ -1,16 +1,13 @@
 WEBVTT
 
-NOTE The on-screen text of this silent recording (PREDICT card and captions), at the moment
-each appears. When the voice is recorded, replace this with captions of the narration.
+00:00:00.150 --> 00:00:01.549
+Raw RRT paths zig-zag.
 
-00:00:00.200 --> 00:00:02.710
-A raw RRT path: jagged, with many waypoints.
+00:00:02.850 --> 00:00:06.731
+Fit a smooth B-spline with zero shortcuts: will it stay collision-free?
 
-00:00:02.710 --> 00:00:08.010
-Predict: Fit a smooth B-spline straight through this jagged path, with 0 shortcut iterations. Will the spline stay collision-free?
+00:00:08.200 --> 00:00:13.300
+No. A curve through every corner overshoots into the obstacle, so the re-check rejects it.
 
-00:00:08.010 --> 00:00:21.460
-No: the spline overshoots into the obstacles, so the re-check rejects it and the arm falls back to the polyline.
-
-00:00:21.460 --> 00:00:28.667
-20 shortcut iterations: 7.91 → 5.92 rad of path, and the spline through the shortcut path (6.97 rad) is valid.
+00:00:21.650 --> 00:00:27.988
+Twenty shortcuts cut the path from 7.9 to 5.9 radians. Now the spline is valid.

@@ -20,20 +20,20 @@ def article(v: dict) -> str:
     return f"""
     <article id="{vid}" aria-labelledby="{vid}-title">
       <h2 id="{vid}-title"><span class="num">{n}</span> {escape(v["title"])}</h2>
-      <p class="status"><strong>{escape(v["status"].capitalize())}.</strong> No sound yet: the text on screen tells the story.</p>
       <video controls preload="none" playsinline width="1280" height="720" poster="posters/{vid}.jpg"
              aria-describedby="{vid}-about">
         <source src="videos/{vid}.mp4" type="video/mp4">
         <source src="videos/{vid}.webm" type="video/webm">
-        <track kind="captions" srclang="en" label="English (on-screen text)" src="captions/{vid}.vtt">
+        <track kind="captions" srclang="en" label="English" src="captions/{vid}.vtt">
         Your browser can't play this video here: <a href="videos/{vid}.mp4">download the MP4</a>.
       </video>
-      <p id="{vid}-about" class="about">{escape(v["shows"].capitalize())}. {v["duration_s"]:.0f} s, silent.
+      <p id="{vid}-about" class="about">{escape(v["shows"].capitalize())}. {v["duration_s"]:.0f} s.
+        Narration: synthetic voice (Kokoro-82M, Apache 2.0).
         <a href="{escape(v["course_page"])}">Read chapter {n} on the course site</a> ·
         <a href="videos/{vid}.mp4" download>MP4, {v["mp4_kb"]} kB</a> ·
         <a href="videos/{vid}.webm" download>WebM, {v["webm_kb"]} kB</a></p>
       <details>
-        <summary>Draft narration (the script; not recorded yet)</summary>
+        <summary>Transcript</summary>
         <div class="narration">
 {narration}
         </div>
@@ -51,7 +51,7 @@ def page(videos: list) -> str:
         content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Videos · Arm Planning Is Not Magic</title>
-  <meta name="description" content="Short silent screen recordings for the Arm Planning Is Not Magic course: one per chapter, narration coming.">
+  <meta name="description" content="Narrated screen recordings for the Arm Planning Is Not Magic course: one per chapter.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -60,10 +60,7 @@ def page(videos: list) -> str:
     <p class="kicker"><a href="{COURSE}">Arm Planning Is Not Magic</a></p>
     <h1>Course videos</h1>
     <p>Short screen recordings of the course's demos and interactive widgets, one per chapter. Each one asks you to
-      <strong>predict</strong> what will happen before it shows you.</p>
-    <p class="notice"><strong>These are silent drafts: narration is coming.</strong> The voice is recorded later; until
-      then the captions on screen (and the caption track, CC) carry the story, and each video's draft narration is
-      below it as text.</p>
+      <strong>predict</strong> what will happen before it shows you, with narration and timed WebVTT captions.</p>
   </header>
   <main id="videos">{"".join(article(v) for v in videos)}
   </main>
@@ -71,6 +68,7 @@ def page(videos: list) -> str:
     <p>No cookies, no analytics, no third-party requests: videos load from this site only when you press play.</p>
     <p>Videos, posters and captions: © 2026 Shahwaz Khan, <a href="{REPO}/blob/main/LICENSE-media.md">CC BY 4.0</a>
       (credit: &ldquo;Arm Planning Is Not Magic, by Shahwaz Khan&rdquo;).
+      Narration: synthetic voice (<a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a>, Apache 2.0).
       Site code: <a href="{REPO}/blob/main/LICENSE">MIT</a>. <a href="{REPO}">Source</a> ·
       <a href="{COURSE}">The course</a></p>
   </footer>

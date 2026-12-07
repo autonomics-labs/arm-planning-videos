@@ -1,22 +1,19 @@
 WEBVTT
 
-NOTE The on-screen text of this silent recording (PREDICT card and captions), at the moment
-each appears. When the voice is recorded, replace this with captions of the narration.
+00:00:00.150 --> 00:00:02.282
+A planner checks straight edges by sampling.
 
-00:00:00.210 --> 00:00:03.220
-One straight edge, 1.90 rad long, past a thin 0.075 m wall. Checked every 0.50 rad.
+00:00:03.400 --> 00:00:06.836
+Checking every half radian, do the samples catch this thin wall?
 
-00:00:03.220 --> 00:00:08.520
-Predict: At 0.50 rad between checks, do the samples catch the wall? Then: which order, Sequential or Bisection, finds it in fewer checks?
+00:00:08.700 --> 00:00:13.469
+No. Every sample is free, yet the arm sweeps straight through the wall. That is tunnelling.
 
-00:00:08.520 --> 00:00:17.930
-At 0.50 rad: tunnelled: every sample is free, yet the swept arm hits the wall.
+00:00:18.100 --> 00:00:23.109
+Shrink the step to 0.20 radians: sequential checking catches it in four checks.
 
-00:00:17.930 --> 00:00:23.770
-0.20 rad, Sequential: found the wall after 4 checks.
+00:00:24.000 --> 00:00:25.725
+Bisection takes seven checks here.
 
-00:00:23.770 --> 00:00:35.670
-0.20 rad, Bisection: 7 checks.
-
-00:00:35.670 --> 00:00:42.667
-0.05 rad: Bisection 7 checks, Sequential 11. Neither always wins: it depends on where the wall sits along the edge.
+00:00:35.850 --> 00:00:41.778
+At 0.05 radians: bisection seven, sequential eleven. Neither always wins.

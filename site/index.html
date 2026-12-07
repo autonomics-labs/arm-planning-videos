@@ -7,7 +7,7 @@
         content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Videos · Arm Planning Is Not Magic</title>
-  <meta name="description" content="Short silent screen recordings for the Arm Planning Is Not Magic course: one per chapter, narration coming.">
+  <meta name="description" content="Narrated screen recordings for the Arm Planning Is Not Magic course: one per chapter.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,190 +16,178 @@
     <p class="kicker"><a href="https://autonomics-labs.github.io/arm-planning-is-not-magic/">Arm Planning Is Not Magic</a></p>
     <h1>Course videos</h1>
     <p>Short screen recordings of the course's demos and interactive widgets, one per chapter. Each one asks you to
-      <strong>predict</strong> what will happen before it shows you.</p>
-    <p class="notice"><strong>These are silent drafts: narration is coming.</strong> The voice is recorded later; until
-      then the captions on screen (and the caption track, CC) carry the story, and each video's draft narration is
-      below it as text.</p>
+      <strong>predict</strong> what will happen before it shows you, with narration and timed WebVTT captions.</p>
   </header>
   <main id="videos">
     <article id="00-start-here" aria-labelledby="00-start-here-title">
       <h2 id="00-start-here-title"><span class="num">00</span> Start here: plan, smooth, time, execute</h2>
-      <p class="status"><strong>Silent draft — narration coming.</strong> No sound yet: the text on screen tells the story.</p>
       <video controls preload="none" playsinline width="1280" height="720" poster="posters/00-start-here.jpg"
              aria-describedby="00-start-here-about">
         <source src="videos/00-start-here.mp4" type="video/mp4">
         <source src="videos/00-start-here.webm" type="video/webm">
-        <track kind="captions" srclang="en" label="English (on-screen text)" src="captions/00-start-here.vtt">
+        <track kind="captions" srclang="en" label="English" src="captions/00-start-here.vtt">
         Your browser can't play this video here: <a href="videos/00-start-here.mp4">download the MP4</a>.
       </video>
-      <p id="00-start-here-about" class="about">Demos/00_start_here.py running in the meshcat viewer, course v1.1.1. 24 s, silent.
+      <p id="00-start-here-about" class="about">Demos/00_start_here.py running in the meshcat viewer, course v1.1.1. 24 s.
+        Narration: synthetic voice (Kokoro-82M, Apache 2.0).
         <a href="https://autonomics-labs.github.io/arm-planning-is-not-magic/00_setup/">Read chapter 00 on the course site</a> ·
-        <a href="videos/00-start-here.mp4" download>MP4, 219 kB</a> ·
-        <a href="videos/00-start-here.webm" download>WebM, 247 kB</a></p>
+        <a href="videos/00-start-here.mp4" download>MP4, 448 kB</a> ·
+        <a href="videos/00-start-here.webm" download>WebM, 442 kB</a></p>
       <details>
-        <summary>Draft narration (the script; not recorded yet)</summary>
+        <summary>Transcript</summary>
         <div class="narration">
-          <p>This is the whole course in one run. A robot arm, three obstacles, and a job: turn ninety degrees at the base.</p>
-          <p>The straight path between those two poses goes right through the slab. Before you watch: will the arm swing over it, under it, or around it? Say it out loud.</p>
-          <p>A sampling planner found a way in a fraction of a second. The orange line is where the tool will go.</p>
-          <p>The raw path zig-zags, so it gets shortcut and smoothed into one curve, and checked again for collisions.</p>
-          <p>Then a time-optimal algorithm decides how fast each part can go without breaking the motors&#x27; speed and acceleration limits. Now the arm moves. Was your prediction right?</p>
-          <p>Run it again and the duration changes, even though the planner is seeded. The smoothing step picks random shortcuts. That randomness is a feature, and chapters five and six explain why.</p>
-          <p>Every stage you just watched has its own chapter. You can start reading right now, no install, or set it up in about a minute.</p>
+          <p>Three obstacles block the turn. Over, under, or around?</p>
+          <p>RRT-Connect found a path right away.</p>
+          <p>Shortcut and smoothed into one curve.</p>
+          <p>TOPP-RA times it under the UR5&#x27;s limits. Now the arm moves.</p>
+          <p>Was your prediction right?</p>
+          <p>Explore each stage: C-space, collisions, RRT, smoothing, timing.</p>
         </div>
       </details>
     </article>
     <article id="01-configuration-space" aria-labelledby="01-configuration-space-title">
       <h2 id="01-configuration-space-title"><span class="num">01</span> Configuration space: where obstacles really live</h2>
-      <p class="status"><strong>Silent draft — narration coming.</strong> No sound yet: the text on screen tells the story.</p>
       <video controls preload="none" playsinline width="1280" height="720" poster="posters/01-configuration-space.jpg"
              aria-describedby="01-configuration-space-about">
         <source src="videos/01-configuration-space.mp4" type="video/mp4">
         <source src="videos/01-configuration-space.webm" type="video/webm">
-        <track kind="captions" srclang="en" label="English (on-screen text)" src="captions/01-configuration-space.vtt">
+        <track kind="captions" srclang="en" label="English" src="captions/01-configuration-space.vtt">
         Your browser can't play this video here: <a href="videos/01-configuration-space.mp4">download the MP4</a>.
       </video>
-      <p id="01-configuration-space-about" class="about">The &lt;cspace-twin&gt; widget on the course site. 26 s, silent.
+      <p id="01-configuration-space-about" class="about">The &lt;cspace-twin&gt; widget on the course site. 26 s.
+        Narration: synthetic voice (Kokoro-82M, Apache 2.0).
         <a href="https://autonomics-labs.github.io/arm-planning-is-not-magic/01_configuration_space/">Read chapter 01 on the course site</a> ·
-        <a href="videos/01-configuration-space.mp4" download>MP4, 304 kB</a> ·
-        <a href="videos/01-configuration-space.webm" download>WebM, 369 kB</a></p>
+        <a href="videos/01-configuration-space.mp4" download>MP4, 526 kB</a> ·
+        <a href="videos/01-configuration-space.webm" download>WebM, 547 kB</a></p>
       <details>
-        <summary>Draft narration (the script; not recorded yet)</summary>
+        <summary>Transcript</summary>
         <div class="narration">
-          <p>Here is a two-link arm and two round obstacles. On the right is the same scene in configuration space: every pair of joint angles that would hit something is orange.</p>
-          <p>One dot on the right is the whole arm on the left. Planners search over these dots, not over positions of the hand.</p>
-          <p>Now I&#x27;ll drag one obstacle straight toward the base. Predict: what disappears first, whole columns or whole rows?</p>
-          <p>Watch the right side. Whole columns go orange: for those shoulder angles, no elbow angle helps, because the first link itself hits the disk.</p>
-          <p>With the obstacle on the base, every configuration is forbidden. A small obstacle in the wrong place can leave a planner nowhere to go.</p>
-          <p>Try it yourself on the chapter page. Then the notebook shows the same thing on a grid, with numbers.</p>
+          <p>A two-link arm on the left, and its C-space on the right.</p>
+          <p>Drag an obstacle to the base. Which vanish first: columns or rows?</p>
+          <p>Watch the orange columns widen: for those shoulder angles, no elbow angle helps.</p>
+          <p>Once the obstacle sits on the base, every configuration is forbidden.</p>
         </div>
       </details>
     </article>
     <article id="03-ik-vs-planning" aria-labelledby="03-ik-vs-planning-title">
       <h2 id="03-ik-vs-planning-title"><span class="num">03</span> IK is not planning</h2>
-      <p class="status"><strong>Silent draft — narration coming.</strong> No sound yet: the text on screen tells the story.</p>
       <video controls preload="none" playsinline width="1280" height="720" poster="posters/03-ik-vs-planning.jpg"
              aria-describedby="03-ik-vs-planning-about">
         <source src="videos/03-ik-vs-planning.mp4" type="video/mp4">
         <source src="videos/03-ik-vs-planning.webm" type="video/webm">
-        <track kind="captions" srclang="en" label="English (on-screen text)" src="captions/03-ik-vs-planning.vtt">
+        <track kind="captions" srclang="en" label="English" src="captions/03-ik-vs-planning.vtt">
         Your browser can't play this video here: <a href="videos/03-ik-vs-planning.mp4">download the MP4</a>.
       </video>
-      <p id="03-ik-vs-planning-about" class="about">The &lt;ur5-viewer&gt; widget on the course site. 33 s, silent.
+      <p id="03-ik-vs-planning-about" class="about">The &lt;ur5-viewer&gt; widget on the course site. 33 s.
+        Narration: synthetic voice (Kokoro-82M, Apache 2.0).
         <a href="https://autonomics-labs.github.io/arm-planning-is-not-magic/03_ik_vs_planning/">Read chapter 03 on the course site</a> ·
-        <a href="videos/03-ik-vs-planning.mp4" download>MP4, 645 kB</a> ·
-        <a href="videos/03-ik-vs-planning.webm" download>WebM, 798 kB</a></p>
+        <a href="videos/03-ik-vs-planning.mp4" download>MP4, 926 kB</a> ·
+        <a href="videos/03-ik-vs-planning.webm" download>WebM, 1024 kB</a></p>
       <details>
-        <summary>Draft narration (the script; not recorded yet)</summary>
+        <summary>Transcript</summary>
         <div class="narration">
-          <p>Inverse kinematics goes the other way: here is where I want the tool. Which joint angles put it there?</p>
-          <p>Before I show you: how many different arm shapes do you think can put the tool exactly here? One? Two?</p>
-          <p>Eight. The UR5 has up to eight exact solutions for one pose: shoulder left or right, elbow up or down, wrist flipped or not.</p>
-          <p>Every one of them puts the tool on the target to within a fraction of a millimetre. They are all correct answers.</p>
-          <p>But IK only tells you where you could end up. It says nothing about getting there without hitting anything. That is planning.</p>
-          <p>And to plan, you first need to know when an arm is in collision. That&#x27;s next.</p>
+          <p>IK asks: which joint angles put the UR5 tool on those target axes?</p>
+          <p>Predict: how many different arm shapes reach this exact pose?</p>
+          <p>Eight. Up to eight exact IK solutions.</p>
+          <p>Shoulder left or right, elbow up or down, wrist flipped or not. Every branch hits zero millimetres.</p>
+          <p>IK says where you can end up, not how to get there safely. That is planning.</p>
         </div>
       </details>
     </article>
     <article id="04-collision-checking" aria-labelledby="04-collision-checking-title">
       <h2 id="04-collision-checking-title"><span class="num">04</span> Collision checking and tunnelling</h2>
-      <p class="status"><strong>Silent draft — narration coming.</strong> No sound yet: the text on screen tells the story.</p>
       <video controls preload="none" playsinline width="1280" height="720" poster="posters/04-collision-checking.jpg"
              aria-describedby="04-collision-checking-about">
         <source src="videos/04-collision-checking.mp4" type="video/mp4">
         <source src="videos/04-collision-checking.webm" type="video/webm">
-        <track kind="captions" srclang="en" label="English (on-screen text)" src="captions/04-collision-checking.vtt">
+        <track kind="captions" srclang="en" label="English" src="captions/04-collision-checking.vtt">
         Your browser can't play this video here: <a href="videos/04-collision-checking.mp4">download the MP4</a>.
       </video>
-      <p id="04-collision-checking-about" class="about">The &lt;edge-tunnel&gt; widget on the course site. 43 s, silent.
+      <p id="04-collision-checking-about" class="about">The &lt;edge-tunnel&gt; widget on the course site. 43 s.
+        Narration: synthetic voice (Kokoro-82M, Apache 2.0).
         <a href="https://autonomics-labs.github.io/arm-planning-is-not-magic/04_collision_checking/">Read chapter 04 on the course site</a> ·
-        <a href="videos/04-collision-checking.mp4" download>MP4, 947 kB</a> ·
-        <a href="videos/04-collision-checking.webm" download>WebM, 723 kB</a></p>
+        <a href="videos/04-collision-checking.mp4" download>MP4, 1273 kB</a> ·
+        <a href="videos/04-collision-checking.webm" download>WebM, 981 kB</a></p>
       <details>
-        <summary>Draft narration (the script; not recorded yet)</summary>
+        <summary>Transcript</summary>
         <div class="narration">
-          <p>A planner connects configurations with straight edges, and has to check each edge for collisions. It can&#x27;t check every point, so it samples.</p>
-          <p>Here, one check every half radian, along an edge about two radians long, past a thin round obstacle seven and a half centimetres in radius. Predict: does it notice it?</p>
-          <p>It doesn&#x27;t. Every sample is free, but between two samples the arm passes straight through the wall. That&#x27;s called tunnelling, and the edge is wrongly called valid.</p>
-          <p>Shrink the step and the samples catch it. Now the order matters: checking front to back found it in four checks here, bisection took seven.</p>
-          <p>At a finer step, bisection wins: seven checks against eleven. Neither order always wins. It depends on where the wall sits along the edge.</p>
-          <p>The chapter shows how the course models the arm as capsules, and why a too-coarse step is the classic way a planner walks through a wall.</p>
+          <p>A planner checks straight edges by sampling.</p>
+          <p>Checking every half radian, do the samples catch this thin wall?</p>
+          <p>No. Every sample is free, yet the arm sweeps straight through the wall. That is tunnelling.</p>
+          <p>Shrink the step to 0.20 radians: sequential checking catches it in four checks.</p>
+          <p>Bisection takes seven checks here.</p>
+          <p>At 0.05 radians: bisection seven, sequential eleven. Neither always wins.</p>
         </div>
       </details>
     </article>
     <article id="05-sampling-based-planning" aria-labelledby="05-sampling-based-planning-title">
       <h2 id="05-sampling-based-planning-title"><span class="num">05</span> RRT and a narrow passage</h2>
-      <p class="status"><strong>Silent draft — narration coming.</strong> No sound yet: the text on screen tells the story.</p>
       <video controls preload="none" playsinline width="1280" height="720" poster="posters/05-sampling-based-planning.jpg"
              aria-describedby="05-sampling-based-planning-about">
         <source src="videos/05-sampling-based-planning.mp4" type="video/mp4">
         <source src="videos/05-sampling-based-planning.webm" type="video/webm">
-        <track kind="captions" srclang="en" label="English (on-screen text)" src="captions/05-sampling-based-planning.vtt">
+        <track kind="captions" srclang="en" label="English" src="captions/05-sampling-based-planning.vtt">
         Your browser can't play this video here: <a href="videos/05-sampling-based-planning.mp4">download the MP4</a>.
       </video>
-      <p id="05-sampling-based-planning-about" class="about">The &lt;planner-stepper&gt; widget on the course site. 19 s, silent.
+      <p id="05-sampling-based-planning-about" class="about">The &lt;planner-stepper&gt; widget on the course site. 19 s.
+        Narration: synthetic voice (Kokoro-82M, Apache 2.0).
         <a href="https://autonomics-labs.github.io/arm-planning-is-not-magic/05_sampling_based_planning/">Read chapter 05 on the course site</a> ·
-        <a href="videos/05-sampling-based-planning.mp4" download>MP4, 253 kB</a> ·
-        <a href="videos/05-sampling-based-planning.webm" download>WebM, 315 kB</a></p>
+        <a href="videos/05-sampling-based-planning.mp4" download>MP4, 408 kB</a> ·
+        <a href="videos/05-sampling-based-planning.webm" download>WebM, 440 kB</a></p>
       <details>
-        <summary>Draft narration (the script; not recorded yet)</summary>
+        <summary>Transcript</summary>
         <div class="narration">
-          <p>RRT grows a tree of random samples from the start until a branch reaches the goal.</p>
-          <p>Two obstacles, with a thin gap between them. Predict: will the path squeeze through the gap? And will it cost more collision checks than one big disk?</p>
-          <p>Watch the tree. It spreads into the big empty regions first, because that&#x27;s where most random samples land.</p>
-          <p>It went around. A narrow passage only slows RRT down when it&#x27;s the only way through. Here there was an easier way.</p>
-          <p>Try the other buttons on the page: aim every sample at the goal, or take huge steps, and predict first.</p>
+          <p>Two disks with a thin gap. Predict: will RRT squeeze through?</p>
+          <p>Watch the tree spread into the wide open space first.</p>
+          <p>No: forty-three nodes, two hundred forty-two checks, and it went around both disks.</p>
         </div>
       </details>
     </article>
     <article id="06-path-smoothing" aria-labelledby="06-path-smoothing-title">
       <h2 id="06-path-smoothing-title"><span class="num">06</span> Shortcut first, then fit the curve</h2>
-      <p class="status"><strong>Silent draft — narration coming.</strong> No sound yet: the text on screen tells the story.</p>
       <video controls preload="none" playsinline width="1280" height="720" poster="posters/06-path-smoothing.jpg"
              aria-describedby="06-path-smoothing-about">
         <source src="videos/06-path-smoothing.mp4" type="video/mp4">
         <source src="videos/06-path-smoothing.webm" type="video/webm">
-        <track kind="captions" srclang="en" label="English (on-screen text)" src="captions/06-path-smoothing.vtt">
+        <track kind="captions" srclang="en" label="English" src="captions/06-path-smoothing.vtt">
         Your browser can't play this video here: <a href="videos/06-path-smoothing.mp4">download the MP4</a>.
       </video>
-      <p id="06-path-smoothing-about" class="about">The &lt;path-smoothing&gt; widget on the course site. 29 s, silent.
+      <p id="06-path-smoothing-about" class="about">The &lt;path-smoothing&gt; widget on the course site. 29 s.
+        Narration: synthetic voice (Kokoro-82M, Apache 2.0).
         <a href="https://autonomics-labs.github.io/arm-planning-is-not-magic/06_path_smoothing/">Read chapter 06 on the course site</a> ·
-        <a href="videos/06-path-smoothing.mp4" download>MP4, 630 kB</a> ·
-        <a href="videos/06-path-smoothing.webm" download>WebM, 566 kB</a></p>
+        <a href="videos/06-path-smoothing.mp4" download>MP4, 865 kB</a> ·
+        <a href="videos/06-path-smoothing.webm" download>WebM, 757 kB</a></p>
       <details>
-        <summary>Draft narration (the script; not recorded yet)</summary>
+        <summary>Transcript</summary>
         <div class="narration">
-          <p>Raw RRT paths are jagged: they wander, because the samples were random.</p>
-          <p>The obvious fix is to fit a smooth curve through all the waypoints. Predict: will that curve stay clear of the obstacles?</p>
-          <p>No. A curve through every zig-zag overshoots into the obstacles. The re-check catches it, and the arm falls back to the straight-line path.</p>
-          <p>So shortcut first: try to join two waypoints directly, and keep the shortcut if it&#x27;s collision-free. Twenty tries cut the path from 7.9 to 5.9 radians, and now the curve through it is valid.</p>
-          <p>Shortcut, then smooth, then check again. That order is the whole trick.</p>
-          <p>The chapter shows why the re-check is not optional, and how few shortcut passes you actually need.</p>
+          <p>Raw RRT paths zig-zag.</p>
+          <p>Fit a smooth B-spline with zero shortcuts: will it stay collision-free?</p>
+          <p>No. A curve through every corner overshoots into the obstacle, so the re-check rejects it.</p>
+          <p>Twenty shortcuts cut the path from 7.9 to 5.9 radians. Now the spline is valid.</p>
         </div>
       </details>
     </article>
     <article id="08-toppra" aria-labelledby="08-toppra-title">
       <h2 id="08-toppra-title"><span class="num">08</span> TOPP-RA: which limit sets the time?</h2>
-      <p class="status"><strong>Silent draft — narration coming.</strong> No sound yet: the text on screen tells the story.</p>
       <video controls preload="none" playsinline width="1280" height="720" poster="posters/08-toppra.jpg"
              aria-describedby="08-toppra-about">
         <source src="videos/08-toppra.mp4" type="video/mp4">
         <source src="videos/08-toppra.webm" type="video/webm">
-        <track kind="captions" srclang="en" label="English (on-screen text)" src="captions/08-toppra.vtt">
+        <track kind="captions" srclang="en" label="English" src="captions/08-toppra.vtt">
         Your browser can't play this video here: <a href="videos/08-toppra.mp4">download the MP4</a>.
       </video>
-      <p id="08-toppra-about" class="about">The &lt;toppra-phase-plane&gt; widget on the course site. 36 s, silent.
+      <p id="08-toppra-about" class="about">The &lt;toppra-phase-plane&gt; widget on the course site. 36 s.
+        Narration: synthetic voice (Kokoro-82M, Apache 2.0).
         <a href="https://autonomics-labs.github.io/arm-planning-is-not-magic/08_toppra/">Read chapter 08 on the course site</a> ·
-        <a href="videos/08-toppra.mp4" download>MP4, 927 kB</a> ·
-        <a href="videos/08-toppra.webm" download>WebM, 710 kB</a></p>
+        <a href="videos/08-toppra.mp4" download>MP4, 1182 kB</a> ·
+        <a href="videos/08-toppra.webm" download>WebM, 912 kB</a></p>
       <details>
-        <summary>Draft narration (the script; not recorded yet)</summary>
+        <summary>Transcript</summary>
         <div class="narration">
-          <p>TOPP-RA finds the fastest way along a fixed path without breaking any joint&#x27;s limits. This plot shows how fast it goes at every point of the path.</p>
-          <p>With a speed limit of 1 and an acceleration limit of 2, this path takes 2.2 seconds. Predict: double the speed limit, half the time?</p>
-          <p>2.19 seconds. Almost nothing. On this path the speed limit was hardly ever the one in charge.</p>
-          <p>Put it back and double the acceleration limit instead: 1.7 seconds. In the bend, the acceleration limit caps the speed, and the speed limit can&#x27;t help there.</p>
-          <p>Wherever the fastest curve touches the limit curve, that limit is the one that matters. That&#x27;s how you read a phase plane.</p>
+          <p>TOPP-RA plots path speed against path position.</p>
+          <p>From 2.2 seconds, double the speed limit: half the time?</p>
+          <p>2.19 seconds. Almost no change. In the bend, acceleration caps the speed.</p>
+          <p>Double acceleration instead: 1.7 seconds. Where the curves touch, that limit sets the pace.</p>
         </div>
       </details>
     </article>
@@ -208,6 +196,7 @@
     <p>No cookies, no analytics, no third-party requests: videos load from this site only when you press play.</p>
     <p>Videos, posters and captions: © 2026 Shahwaz Khan, <a href="https://github.com/autonomics-labs/arm-planning-videos/blob/main/LICENSE-media.md">CC BY 4.0</a>
       (credit: &ldquo;Arm Planning Is Not Magic, by Shahwaz Khan&rdquo;).
+      Narration: synthetic voice (<a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a>, Apache 2.0).
       Site code: <a href="https://github.com/autonomics-labs/arm-planning-videos/blob/main/LICENSE">MIT</a>. <a href="https://github.com/autonomics-labs/arm-planning-videos">Source</a> ·
       <a href="https://autonomics-labs.github.io/arm-planning-is-not-magic/">The course</a></p>
   </footer>

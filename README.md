@@ -6,8 +6,8 @@ around a **predict, then watch** moment.
 
 **Watch them:** <https://autonomics-labs.github.io/arm-planning-videos/>
 
-> **Status: silent drafts, narration coming.** The voice is recorded later. Until then the text on screen (also
-> in each video's caption track) tells the story, and the page shows each video's draft narration as text.
+Each video is 720p H.264/MP4 (AAC audio, normalised to -16 LUFS) and VP9/WebM (Opus audio), paired with timed WebVTT
+captions and a full transcript.
 
 ## What's here
 
@@ -27,32 +27,30 @@ recording, not typed in. Chapters 02, 07, 09, 10 and the capstone are scripted b
 ```
 site/index.html        the page (generated: python tools/build_index.py, from videos.json)
 site/style.css
-site/videos/           NN-name.mp4 (H.264, 1280x720, 30 fps, faststart) and NN-name.webm (VP9), no audio yet
+site/videos/           NN-name.mp4 (H.264 + AAC, 1280x720, 30 fps, faststart) and NN-name.webm (VP9 + Opus)
 site/posters/          one frame per video, shown until it plays
-site/captions/         WebVTT: the on-screen text, at the moment it appears
-videos.json            title, chapter link, length, sizes, status and draft narration of each video
+site/captions/         WebVTT: timed captions matching the spoken narration
+videos.json            title, chapter link, length, sizes, status and transcript of each video
 ```
 
 ## Privacy and performance
 
 The page has no scripts, no cookies, no analytics and no third-party requests; its Content-Security-Policy allows
 only this site. Videos use `preload="none"`, so nothing but the poster images downloads until a reader presses
-play; GitHub Pages then streams them with HTTP range requests. The whole set is under 10 MB.
+play; GitHub Pages then streams them with HTTP range requests. The whole set is under 12 MB.
 
-## Adding the narration (owner)
+## Re-rendering or replacing narration
 
-1. Record the voice for a video against its script (the course team's `scripts/NN-*.md`) and mux it in, e.g.
-   `ffmpeg -i site/videos/03-ik-vs-planning.mp4 -i voice.m4a -c:v copy -c:a aac -b:a 96k -movflags +faststart out.mp4`
-   (and the same for the WebM, with `-c:a libopus`).
-2. Replace `site/captions/NN-*.vtt` with captions of what is said, timed to the voice.
-3. In `videos.json`, change that video's `status` and drop "No sound yet" if you like; run
-   `python tools/build_index.py` and commit. Pushing to `main` publishes the site (`.github/workflows/pages.yml`).
+1. Render audio against the time-aligned cue specs (or record a replacement track) and mux into both MP4 (`-c:a aac -b:a 96k -movflags +faststart`) and WebM (`-c:a libopus -b:a 64k`), normalised to `-16 LUFS` without clipping.
+2. Replace `site/captions/NN-*.vtt` with captions timed to the spoken narration.
+3. Update `videos.json` (`mp4_kb`, `webm_kb`, `narration`) and run `python3 tools/build_index.py` before committing. Pushing to `main` publishes the site (`.github/workflows/pages.yml`).
 
 Keep each file under GitHub Pages' 100 MB limit, and the whole site under 1 GB.
 
-## Licence
+## Licence and credits
 
 - **Videos, posters and captions:** © 2026 Shahwaz Khan, [CC BY 4.0](LICENSE-media.md) (attribution:
   *"Arm Planning Is Not Magic, by Shahwaz Khan (CC BY 4.0)"*).
+- **Narration:** synthetic voice (Kokoro-82M, Apache 2.0) using stock voice `af_heart`.
 - **Site code:** MIT, see [LICENSE](LICENSE).
 - The UR5 meshes shown are © Universal Robots, BSD-3-Clause.

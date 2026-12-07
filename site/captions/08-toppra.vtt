@@ -1,16 +1,13 @@
 WEBVTT
 
-NOTE The on-screen text of this silent recording (PREDICT card and captions), at the moment
-each appears. When the voice is recorded, replace this with captions of the narration.
+00:00:00.150 --> 00:00:02.659
+TOPP-RA plots path speed against path position.
 
-00:00:00.200 --> 00:00:03.200
-Time-optimal timing of one path: v_max = 1 rad/s, a_max = 2 rad/s² → 2.20 s.
+00:00:03.400 --> 00:00:06.847
+From 2.2 seconds, double the speed limit: half the time?
 
-00:00:03.200 --> 00:00:15.180
-Predict: Double v_max from 1 to 2 rad/s. Will the path take half the time?
+00:00:15.350 --> 00:00:20.892
+2.19 seconds. Almost no change. In the bend, acceleration caps the speed.
 
-00:00:15.180 --> 00:00:29.200
-v_max × 2: 2.20 s → 2.19 s (100% of the time, not 50 %). In the bend, acceleration caps the speed.
-
-00:00:29.200 --> 00:00:36.200
-Instead a_max × 2: 2.20 s → 1.70 s. Where the time-optimal curve touches the orange limit curve, that limit is the one that matters.
+00:00:29.350 --> 00:00:35.503
+Double acceleration instead: 1.7 seconds. Where the curves touch, that limit sets the pace.
