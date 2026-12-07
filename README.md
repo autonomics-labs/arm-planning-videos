@@ -52,7 +52,7 @@ Keep each file under GitHub Pages' 100 MB limit, and the whole site under 1 GB.
 
 ## Licence
 
-- **Videos, posters and captions:** CC BY 4.0 (proposed, **to be confirmed by the owner**), see
-  [LICENSE-media.md](LICENSE-media.md).
+- **Videos, posters and captions:** © 2026 Shahwaz Khan, [CC BY 4.0](LICENSE-media.md) (attribution:
+  *"Arm Planning Is Not Magic, by Shahwaz Khan (CC BY 4.0)"*).
 - **Site code:** MIT, see [LICENSE](LICENSE).
 - The UR5 meshes shown are © Universal Robots, BSD-3-Clause.

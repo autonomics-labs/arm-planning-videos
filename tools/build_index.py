@@ -69,7 +69,8 @@ def page(videos: list) -> str:
   </main>
   <footer>
     <p>No cookies, no analytics, no third-party requests: videos load from this site only when you press play.</p>
-    <p>Videos, posters and captions: <a href="{REPO}/blob/main/LICENSE-media.md">CC BY 4.0</a>.
+    <p>Videos, posters and captions: © 2026 Shahwaz Khan, <a href="{REPO}/blob/main/LICENSE-media.md">CC BY 4.0</a>
+      (credit: &ldquo;Arm Planning Is Not Magic, by Shahwaz Khan&rdquo;).
       Site code: <a href="{REPO}/blob/main/LICENSE">MIT</a>. <a href="{REPO}">Source</a> ·
       <a href="{COURSE}">The course</a></p>
   </footer>
