@@ -1,5 +1,5 @@
 Capstone — Pick, carry, place (optional)
-Optional material. The capstone reference solution in the Meshcat viewer, public scene seed 0, course v1.3.0 (42 s).
+Optional material. The capstone reference solution in viser, public scene seed 0, course v2.0.0 (42 s).
 Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/capstone/
 Narration: synthetic voice (Kokoro-82M, Apache 2.0). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
 

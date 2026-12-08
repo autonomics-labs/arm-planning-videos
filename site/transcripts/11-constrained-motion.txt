@@ -1,5 +1,5 @@
 11 — Constrained motion: keep the cup upright (optional)
-Optional material. Demo 11's straight tool lines A and D in the Meshcat viewer, course v1.3.0 (39 s).
+Optional material. Demo 11's straight tool lines A and D in viser, course v2.0.0 (39 s).
 Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/11_constrained_motion/
 Narration: synthetic voice (Kokoro-82M, Apache 2.0). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
 
