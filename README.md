@@ -40,7 +40,11 @@ site/posters/          one frame per video, shown until it plays
 site/captions/         WebVTT: timed captions matching the spoken narration
 site/transcripts/      plain-text transcripts cleaned into paragraphs from site/captions/*.vtt
 videos.json            title, chapter link, length, sizes, status and transcript of each video
+site/videos.json       the same file, published (generated: a byte copy, by tools/build_index.py)
 ```
+
+The list is published at <https://autonomics-labs.github.io/arm-planning-videos/videos.json>. The course reads it
+to link each chapter to its video, so `videos.json` is the one list of which chapters have one.
 
 ## Privacy and performance
 

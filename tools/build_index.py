@@ -1,4 +1,5 @@
-"""Write site/index.html and site/transcripts/*.txt from videos.json and site/captions/*.vtt.
+"""Write site/index.html and site/transcripts/*.txt from videos.json and site/captions/*.vtt, and publish
+videos.json itself as site/videos.json.
 
 Standard library only; run it after changing videos.json or WebVTT captions:
 
@@ -168,7 +169,10 @@ def main() -> None:
         transcripts[vid] = (paragraphs, len(txt.encode("utf-8")))
 
     (ROOT / "site" / "index.html").write_text(page(videos, transcripts), encoding="utf-8")
-    print(f"Wrote site/index.html and {len(videos)} transcripts")
+    # The list itself, byte for byte, at a stable URL (.../arm-planning-videos/videos.json): the course reads it to
+    # link each chapter's video, so the two sites share one list.
+    (ROOT / "site" / "videos.json").write_bytes((ROOT / "videos.json").read_bytes())
+    print(f"Wrote site/index.html, site/videos.json and {len(videos)} transcripts")
 
 
 if __name__ == "__main__":

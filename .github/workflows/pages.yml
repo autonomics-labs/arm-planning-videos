@@ -23,11 +23,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: index.html and transcripts are up to date with videos.json and captions
+      - name: index.html, transcripts and the published videos.json are up to date with videos.json and captions
         run: |
           python3 tools/build_index.py
-          git diff --exit-code site/index.html site/transcripts/
-          test -z "$(git status --porcelain site/index.html site/transcripts/)"
+          git diff --exit-code site/index.html site/transcripts/ site/videos.json
+          test -z "$(git status --porcelain site/index.html site/transcripts/ site/videos.json)"
 
       - name: Transcript checks pass
         run: python3 -m unittest discover -s tests -v

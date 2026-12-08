@@ -89,6 +89,11 @@ class TranscriptTests(unittest.TestCase):
             for para in paragraphs:
                 self.assertIn(para, html.unescape(article_html))
 
+    def test_the_site_publishes_videos_json_byte_for_byte(self) -> None:
+        # https://autonomics-labs.github.io/arm-planning-videos/videos.json: the course links each chapter's video
+        # from this list, so it must be the one in the repo, unchanged.
+        self.assertEqual((ROOT / "site" / "videos.json").read_bytes(), (ROOT / "videos.json").read_bytes())
+
     def test_generated_index_is_up_to_date(self) -> None:
         transcripts: dict[str, tuple[list[str], int]] = {}
         for v in self.videos:
