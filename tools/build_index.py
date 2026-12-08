@@ -132,7 +132,9 @@ def page(videos: list, transcripts: dict[str, tuple[list[str], int]]) -> str:
     <h1>Course videos</h1>
     <p>Short narrated screen recordings of the course's demos and interactive widgets. Each one asks you to
       <strong>predict</strong> what will happen before it shows you, with timed captions and plain-text transcripts.</p>
-    <p>Available now: chapters 00–10, plus optional chapter 11 and the optional capstone.</p>
+    <p>Available now: chapters 00–10, plus optional chapter 11 and the optional capstone. The course's last chapter,
+      <a href="{COURSE}12_production_robot/">12, from this course to a production robot</a>, has no video: read it on the
+      course site.</p>
   </header>
   <main id="videos">{"".join(article(v, *transcripts[v["id"]]) for v in videos)}
   </main>

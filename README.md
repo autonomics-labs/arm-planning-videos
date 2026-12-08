@@ -27,7 +27,9 @@ captions and a full transcript.
 | `11-constrained-motion` | 11 (optional) | Meshcat: cup upright on line A; the joint-step guard stops line D | 39 s |
 | `capstone-pick-and-place` | Capstone (optional) | Meshcat: seven-stage pick-and-place; the valid reference still tips the cup | 42 s |
 
-Chapter 11 and the capstone are optional material. The course’s main path ends at chapter 10.
+Chapter 11 and the capstone are optional material. From course v1.5.0 the main path ends at chapter 12, [from this
+course to a production robot](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/12_production_robot/),
+which is reading only and has no video.
 
 Every number in the on-screen captions was read from the widget's own `getState()` or the recorded demo’s own
 paths and output while recording, not typed in.
