@@ -13,7 +13,7 @@ captions and a full transcript.
 
 | Video | Chapter | Shows | Length |
 |---|---|---|---|
-| `00-start-here` | 00 Start here | `demos/00_start_here.py` in Meshcat, course v1.1.1 (the #86 capsule fix's scene) | 24 s |
+| `00-start-here` | 00 Start here | `demos/00_start_here.py` in viser, course v2.0.0 | 24 s |
 | `01-configuration-space` | 01 | the configuration-space twin widget | 25 s |
 | `02-forward-kinematics` | 02 | the Jacobian velocity-ellipse widget: what the elbow singularity costs | 32 s |
 | `03-ik-vs-planning` | 03 | the UR5 inverse-kinematics viewer: 8 IK branches for one tool pose | 33 s |
@@ -24,8 +24,8 @@ captions and a full transcript.
 | `08-toppra` | 08 | the TOPP-RA timing widget | 32 s |
 | `09-ruckig-vs-toppra` | 09 | the Ruckig-vs-TOPP-RA widget: how much time comes from the stop vs the jerk limit | 32 s |
 | `10-controllers-and-execution` | 10 | the tracking-controller widget: feedforward, stiffer feedback, and latency | 38 s |
-| `11-constrained-motion` | 11 (optional) | Meshcat: cup upright on line A; the joint-step guard stops line D | 39 s |
-| `capstone-pick-and-place` | Capstone (optional) | Meshcat: seven-stage pick-and-place; the valid reference still tips the cup | 42 s |
+| `11-constrained-motion` | 11 (optional) | Cup upright on line A; the joint-step guard stops line D, in viser, course v2.0.0 | 39 s |
+| `capstone-pick-and-place` | Capstone (optional) | Seven-stage pick-and-place; the valid reference still tips the cup, in viser, course v2.0.0 | 42 s |
 
 Chapter 11 and the capstone are optional material. From course v1.5.0 the main path ends at chapter 12, [from this
 course to a production robot](https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/12_production_robot/),
@@ -52,7 +52,7 @@ to link each chapter to its video, so `videos.json` is the one list of which cha
 
 The page has no scripts, no cookies, no analytics and no third-party requests; its Content-Security-Policy allows
 only this site. Videos use `preload="none"`, so nothing but the poster images downloads until a reader presses
-play; GitHub Pages then streams them with HTTP range requests. The whole site is under 24 MB.
+play; GitHub Pages then streams them with HTTP range requests. The whole site is under 26 MB.
 
 ## Re-rendering or replacing narration
 
