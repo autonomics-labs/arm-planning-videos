@@ -77,7 +77,7 @@ def format_transcript_txt(v: dict, paragraphs: list[str]) -> str:
         f"{v['chapter']} — {v['title']}",
         f"{optional_label}{v['shows']} ({v['duration_s']:.0f} s).",
         f"Course page: {v['course_page']}",
-        "Narration: synthetic voice (Kokoro-82M, Apache 2.0). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).",
+        "Narration: synthetic voice (ElevenLabs, stock voice Bill). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).",
     ]
     return "\n".join(header) + "\n\n" + "\n\n".join(paragraphs) + "\n"
 
@@ -98,7 +98,7 @@ def article(v: dict, paragraphs: list[str], txt_bytes: int) -> str:
         <p hidden>Your browser cannot play embedded video here: <a href="videos/{vid}.mp4" download>download the MP4</a>.</p>
       </video>
       <p id="{vid}-about" class="about">{optional_label}{escape(v["shows"])}. {v["duration_s"]:.0f} s.
-        Narration: synthetic voice (Kokoro-82M, Apache 2.0).
+        Narration: synthetic voice (ElevenLabs, stock voice Bill).
         <a href="{escape(v["course_page"])}">{course_link_text}</a> ·
         <a href="transcripts/{vid}.txt">Plain-text transcript, {txt_bytes} B</a> ·
         <a href="videos/{vid}.mp4" download>MP4, {v["mp4_kb"]} kB</a> ·
@@ -142,7 +142,7 @@ def page(videos: list, transcripts: dict[str, tuple[list[str], int]]) -> str:
     <p>No cookies, no analytics, no third-party requests: videos load from this site only when you press play.</p>
     <p>Videos, posters and captions: © 2026 Shahwaz Khan, <a href="{REPO}/blob/main/LICENSE-media.md">CC BY 4.0</a>
       (credit: &ldquo;Arm Planning Is Not Magic, by Shahwaz Khan&rdquo;).
-      Narration: synthetic voice (<a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a>, Apache 2.0).
+      Narration: synthetic voice (<a href="https://elevenlabs.io">ElevenLabs</a>, stock voice Bill).
       Site code: <a href="{REPO}/blob/main/LICENSE">MIT</a>. <a href="{REPO}">Source</a> ·
       <a href="{COURSE}">The course</a></p>
   </footer>

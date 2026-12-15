@@ -7,7 +7,7 @@ commercially, as long as you link to the licence, state if you changed them, and
 
 > *"Arm Planning Is Not Magic, by Shahwaz Khan (CC BY 4.0)"*
 
-Narration: synthetic voice (`af_heart`, [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache 2.0).
+Narration: synthetic voice ([ElevenLabs](https://elevenlabs.io), stock voice Bill, Eleven v4 model), generated on a paid plan with commercial rights.
 
 The robot in the videos is drawn with Universal Robots' UR5 meshes, © Universal Robots, BSD-3-Clause (see
 `robots/ur5/meshes/NOTICE` and `LICENSE` in the course repository); that licence, not CC BY, covers the meshes. The site code (`site/index.html`, `site/style.css`, `tools/`, the workflow) is MIT; see

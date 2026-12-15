@@ -1,10 +1,10 @@
 00 — Start here: plan, smooth, time, execute
-demos/00_start_here.py running in viser, course v2.0.0 (24 s).
+demos/00_start_here.py running in viser, course v2.0.0 (31 s).
 Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/#what-youll-see
-Narration: synthetic voice (Kokoro-82M, Apache 2.0). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
+Narration: synthetic voice (ElevenLabs, stock voice Bill). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
 
-Three obstacles block the turn. Over, under, or around? RRT-Connect found a path right away. Shortcut and smoothed into one curve. TOPP-RA times it under the UR5's limits. Now the arm moves.
+Three obstacles block the turn. Over, under, or around?
 
-Was your prediction right?
+RRT-Connect found a path right away. Shortcut and smoothed into one curve. TOPP-RA times it under the UR5's limits. Now the arm moves. Was your prediction right?
 
 Explore each stage: C-space, collisions, RRT, smoothing, timing.

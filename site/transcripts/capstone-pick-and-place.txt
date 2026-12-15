@@ -1,7 +1,7 @@
 Capstone — Pick, carry, place (optional)
-Optional material. The capstone reference solution in viser, public scene seed 0, course v2.0.0 (42 s).
+Optional material. The capstone reference solution in viser, public scene seed 0, course v2.0.0 (44 s).
 Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/capstone/
-Narration: synthetic voice (Kokoro-82M, Apache 2.0). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
+Narration: synthetic voice (ElevenLabs, stock voice Bill). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
 
 Optional capstone: pick a cup off a shelf, then place it on a table. The reference passes. Predict: does collision-free also mean spill-free?
 
