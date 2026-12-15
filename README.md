@@ -66,6 +66,6 @@ Keep each file under GitHub Pages' 100 MB limit, and the whole site under 1 GB.
 
 - **Videos, posters and captions:** © 2026 Shahwaz Khan, [CC BY 4.0](LICENSE-media.md) (attribution:
   *"Arm Planning Is Not Magic, by Shahwaz Khan (CC BY 4.0)"*).
-- **Narration:** synthetic voice (Kokoro-82M, Apache 2.0) using stock voice `af_heart`.
+- **Narration:** synthetic voice (ElevenLabs, stock voice Bill, Eleven v4 model).
 - **Site code:** MIT, see [LICENSE](LICENSE).
 - The UR5 meshes shown are © Universal Robots, BSD-3-Clause.
