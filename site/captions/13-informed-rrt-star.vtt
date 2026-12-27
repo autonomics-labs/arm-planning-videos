@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:06.783 line:60% position:81%,center size:33% align:center
+RRT* finds a first path, 6.11 radians, then stops.
+
+00:00:07.133 --> 00:00:11.729 line:60% position:81%,center size:33% align:center
+Kept going with uniform samples, it only creeps to 5.81.
+
+00:00:12.133 --> 00:00:16.467 line:60% position:81%,center size:33% align:center
+Predict: after the first path, where should new samples go?
+
+00:00:19.633 --> 00:00:26.571 line:60% position:81%,center size:33% align:center
+Only inside the ellipse that can hold a shorter path. That is Informed RRT*.
+
+00:00:26.921 --> 00:00:34.016 line:60% position:81%,center size:33% align:center
+It reaches 4.89 by five thousand checks, and 4.65 by fifteen thousand.
+
+00:00:34.366 --> 00:00:40.825 line:60% position:81%,center size:33% align:center
+That ellipse is one in 17 of the space at first, one in 119 at the end.

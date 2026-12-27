@@ -311,6 +311,75 @@
         </div>
       </details>
     </article>
+    <article id="13-informed-rrt-star" aria-labelledby="13-informed-rrt-star-title">
+      <h2 id="13-informed-rrt-star-title"><span class="num">13</span> Keep sampling, but only where it can help</h2>
+      <video controls preload="none" playsinline width="1280" height="720" poster="posters/13-informed-rrt-star.jpg"
+             aria-labelledby="13-informed-rrt-star-title" aria-describedby="13-informed-rrt-star-about">
+        <source src="videos/13-informed-rrt-star.mp4" type="video/mp4">
+        <source src="videos/13-informed-rrt-star.webm" type="video/webm">
+        <track kind="captions" srclang="en" label="English" src="captions/13-informed-rrt-star.vtt">
+        <p hidden>Your browser cannot play embedded video here: <a href="videos/13-informed-rrt-star.mp4" download>download the MP4</a>.</p>
+      </video>
+      <p id="13-informed-rrt-star-about" class="about">Demo 13&#x27;s cost-against-checks curves (seed 1) on demo 00&#x27;s scene: rrt_star as shipped, the same loop with uniform samples, and Informed RRT*. 42 s.
+        Narration: synthetic voice (ElevenLabs, stock voice Bill).
+        <a href="https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/13_informed_rrt_star/">Read chapter 13 on the course site</a> ·
+        <a href="transcripts/13-informed-rrt-star.txt">Plain-text transcript, 814 B</a> ·
+        <a href="videos/13-informed-rrt-star.mp4" download>MP4, 648 kB</a> ·
+        <a href="videos/13-informed-rrt-star.webm" download>WebM, 742 kB</a></p>
+      <details>
+        <summary>Transcript</summary>
+        <div class="narration">
+          <p>RRT* finds a first path, 6.11 radians, then stops. Kept going with uniform samples, it only creeps to 5.81. Predict: after the first path, where should new samples go?</p>
+          <p>Only inside the ellipse that can hold a shorter path. That is Informed RRT*. It reaches 4.89 by five thousand checks, and 4.65 by fifteen thousand. That ellipse is one in 17 of the space at first, one in 119 at the end.</p>
+        </div>
+      </details>
+    </article>
+    <article id="14-optimization-planning" aria-labelledby="14-optimization-planning-title">
+      <h2 id="14-optimization-planning-title"><span class="num">14</span> The seed picks the side</h2>
+      <video controls preload="none" playsinline width="1280" height="720" poster="posters/14-optimization-planning.jpg"
+             aria-labelledby="14-optimization-planning-title" aria-describedby="14-optimization-planning-about">
+        <source src="videos/14-optimization-planning.mp4" type="video/mp4">
+        <source src="videos/14-optimization-planning.webm" type="video/webm">
+        <track kind="captions" srclang="en" label="English" src="captions/14-optimization-planning.vtt">
+        <p hidden>Your browser cannot play embedded video here: <a href="videos/14-optimization-planning.mp4" download>download the MP4</a>.</p>
+      </video>
+      <p id="14-optimization-planning-about" class="about">Demo 14&#x27;s disk on the straight line (--toy): CHOMP, TrajOpt-lite and STOMP end on the side the seed bulged to, plus the demo&#x27;s lengths from a sampled seed. 44 s.
+        Narration: synthetic voice (ElevenLabs, stock voice Bill).
+        <a href="https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/14_optimization_planning/">Read chapter 14 on the course site</a> ·
+        <a href="transcripts/14-optimization-planning.txt">Plain-text transcript, 911 B</a> ·
+        <a href="videos/14-optimization-planning.mp4" download>MP4, 777 kB</a> ·
+        <a href="videos/14-optimization-planning.webm" download>WebM, 834 kB</a></p>
+      <details>
+        <summary>Transcript</summary>
+        <div class="narration">
+          <p>A disk blocks the straight line. An optimiser needs a seed path to start from. Predict: the seed bulges a little above the disk. Which side does the optimiser end on?</p>
+          <p>Above. CHOMP, TrajOpt-lite and STOMP all end on the seed&#x27;s side, with four to five centimetres of clearance. Seed it from below instead, and every one ends below. From the planner&#x27;s own 9.51 radian path, CHOMP ends at 7.70 radians. TrajOpt-lite ends at 2.11. An optimiser polishes a path. It does not choose the side.</p>
+        </div>
+      </details>
+    </article>
+    <article id="15-production-speed" aria-labelledby="15-production-speed-title">
+      <h2 id="15-production-speed-title"><span class="num">15</span> Fast, because the model is thin</h2>
+      <video controls preload="none" playsinline width="1280" height="720" poster="posters/15-production-speed.jpg"
+             aria-labelledby="15-production-speed-title" aria-describedby="15-production-speed-about">
+        <source src="videos/15-production-speed.mp4" type="video/mp4">
+        <source src="videos/15-production-speed.webm" type="video/webm">
+        <track kind="captions" srclang="en" label="English" src="captions/15-production-speed.vtt">
+        <p hidden>Your browser cannot play embedded video here: <a href="videos/15-production-speed.mp4" download>download the MP4</a>.</p>
+      </video>
+      <p id="15-production-speed-about" class="about">Chapter 15&#x27;s batch-check costs and sphere-model trade-off: how many planned paths stay valid under the capsule checker (demo 15). 43 s.
+        Narration: synthetic voice (ElevenLabs, stock voice Bill).
+        <a href="https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/15_production_speed/">Read chapter 15 on the course site</a> ·
+        <a href="transcripts/15-production-speed.txt">Plain-text transcript, 885 B</a> ·
+        <a href="videos/15-production-speed.mp4" download>MP4, 742 kB</a> ·
+        <a href="videos/15-production-speed.webm" download>WebM, 797 kB</a></p>
+      <details>
+        <summary>Transcript</summary>
+        <div class="narration">
+          <p>Production planners check collisions in batches: 32.7 microseconds one at a time, about 4.3 in a batch of a thousand. They also swap exact capsules for spheres. One sphere per capsule agrees with them on 92.6 percent of configurations. Predict: plan with that model, then re-check the 100 paths with capsules. How many are valid?</p>
+          <p>Thirty-two. Two spheres give 58, four give 60, capsules 97. Agreement on random samples is not validity: a planner hunts for the gaps the model misses.</p>
+        </div>
+      </details>
+    </article>
     <article id="capstone-pick-and-place" aria-labelledby="capstone-pick-and-place-title">
       <h2 id="capstone-pick-and-place-title"><span class="num">Capstone</span> Pick, carry, place (optional)</h2>
       <video controls preload="none" playsinline width="1280" height="720" poster="posters/capstone-pick-and-place.jpg"

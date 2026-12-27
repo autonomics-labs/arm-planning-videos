@@ -25,6 +25,9 @@ captions and a full transcript.
 | `09-ruckig-vs-toppra` | 09 | the Ruckig-vs-TOPP-RA widget: how much time comes from the stop vs the jerk limit | 32 s |
 | `10-controllers-and-execution` | 10 | the tracking-controller widget: feedforward, stiffer feedback, and latency | 38 s |
 | `11-constrained-motion` | 11 (optional) | Cup upright on line A; the joint-step guard stops line D, in viser, course v2.0.0 | 39 s |
+| `13-informed-rrt-star` | 13 (advanced) | demo 13's cost-against-checks curves: rrt_star as shipped, uniform samples, and Informed RRT* | 42 s |
+| `14-optimization-planning` | 14 (advanced) | demo 14's disk on the straight line: CHOMP, TrajOpt-lite and STOMP end on the side the seed picked | 45 s |
+| `15-production-speed` | 15 (advanced) | chapter 15's batch-check costs, and how few thin-model paths stay valid | 43 s |
 | `capstone-pick-and-place` | Capstone (optional) | Seven-stage pick-and-place; the valid reference still tips the cup, in viser, course v2.0.0 | 42 s |
 
 Chapter 11 and the capstone are optional material. From course v1.5.0 the main path ends at chapter 12, [from this
@@ -32,7 +35,7 @@ course to a production robot](https://autonomics-labs.github.io/arm-planning-is-
 which is reading only and has no video.
 
 Every number in the on-screen captions was read from the widget's own `getState()` or the recorded demo’s own
-paths and output while recording, not typed in.
+paths and output while recording, not typed in. (Chapters 13-15 are drawn from the course demos' own output, with matplotlib; chapter 15's batch timings are the chapter figure's.)
 
 ```
 site/index.html        the page (generated: python tools/build_index.py, from videos.json and site/captions/)
@@ -52,7 +55,7 @@ to link each chapter to its video, so `videos.json` is the one list of which cha
 
 The page has no scripts, no cookies, no analytics and no third-party requests; its Content-Security-Policy allows
 only this site. Videos use `preload="none"`, so nothing but the poster images downloads until a reader presses
-play; GitHub Pages then streams them with HTTP range requests. The whole site is under 26 MB.
+play; GitHub Pages then streams them with HTTP range requests. The whole site is under 28 MB.
 
 ## Re-rendering or replacing narration
 

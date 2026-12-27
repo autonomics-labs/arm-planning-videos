@@ -1,0 +1,8 @@
+15 — Fast, because the model is thin
+Chapter 15's batch-check costs and sphere-model trade-off: how many planned paths stay valid under the capsule checker (demo 15) (43 s).
+Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/15_production_speed/
+Narration: synthetic voice (ElevenLabs, stock voice Bill). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
+
+Production planners check collisions in batches: 32.7 microseconds one at a time, about 4.3 in a batch of a thousand. They also swap exact capsules for spheres. One sphere per capsule agrees with them on 92.6 percent of configurations. Predict: plan with that model, then re-check the 100 paths with capsules. How many are valid?
+
+Thirty-two. Two spheres give 58, four give 60, capsules 97. Agreement on random samples is not validity: a planner hunts for the gaps the model misses.
