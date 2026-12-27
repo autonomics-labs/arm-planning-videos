@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:05.714 line:60% position:81%,center size:33% align:center
+A disk blocks the straight line. An optimiser needs a seed path to start from.
+
+00:00:06.300 --> 00:00:12.501 line:60% position:81%,center size:33% align:center
+Predict: the seed bulges a little above the disk. Which side does the optimiser end on?
+
+00:00:14.800 --> 00:00:23.236 line:60% position:81%,center size:33% align:center
+Above. CHOMP, TrajOpt-lite and STOMP all end on the seed's side, with four to five centimetres of clearance.
+
+00:00:23.586 --> 00:00:27.802 line:60% position:81%,center size:33% align:center
+Seed it from below instead, and every one ends below.
+
+00:00:28.586 --> 00:00:38.644 line:60% position:81%,center size:33% align:center
+From the planner's own 9.51 radian path, CHOMP ends at 7.70 radians. TrajOpt-lite ends at 2.11.
+
+00:00:38.994 --> 00:00:43.408 line:60% position:81%,center size:33% align:center
+An optimiser polishes a path. It does not choose the side.

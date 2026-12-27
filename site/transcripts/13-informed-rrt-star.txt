@@ -1,0 +1,8 @@
+13 — Keep sampling, but only where it can help
+Demo 13's cost-against-checks curves (seed 1) on demo 00's scene: rrt_star as shipped, the same loop with uniform samples, and Informed RRT* (42 s).
+Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/13_informed_rrt_star/
+Narration: synthetic voice (ElevenLabs, stock voice Bill). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
+
+RRT* finds a first path, 6.11 radians, then stops. Kept going with uniform samples, it only creeps to 5.81. Predict: after the first path, where should new samples go?
+
+Only inside the ellipse that can hold a shorter path. That is Informed RRT*. It reaches 4.89 by five thousand checks, and 4.65 by fifteen thousand. That ellipse is one in 17 of the space at first, one in 119 at the end.

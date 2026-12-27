@@ -1,0 +1,8 @@
+14 — The seed picks the side
+Demo 14's disk on the straight line (--toy): CHOMP, TrajOpt-lite and STOMP end on the side the seed bulged to, plus the demo's lengths from a sampled seed (44 s).
+Course page: https://autonomics-labs.github.io/arm-planning-is-not-magic/latest/14_optimization_planning/
+Narration: synthetic voice (ElevenLabs, stock voice Bill). Licence: CC BY 4.0 (Arm Planning Is Not Magic, by Shahwaz Khan).
+
+A disk blocks the straight line. An optimiser needs a seed path to start from. Predict: the seed bulges a little above the disk. Which side does the optimiser end on?
+
+Above. CHOMP, TrajOpt-lite and STOMP all end on the seed's side, with four to five centimetres of clearance. Seed it from below instead, and every one ends below. From the planner's own 9.51 radian path, CHOMP ends at 7.70 radians. TrajOpt-lite ends at 2.11. An optimiser polishes a path. It does not choose the side.

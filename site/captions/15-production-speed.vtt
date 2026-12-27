@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:09.756 line:60% position:81%,center size:33% align:center
+Production planners check collisions in batches: 32.7 microseconds one at a time, about 4.3 in a batch of a thousand.
+
+00:00:10.106 --> 00:00:19.168 line:60% position:81%,center size:33% align:center
+They also swap exact capsules for spheres. One sphere per capsule agrees with them on 92.6 percent of configurations.
+
+00:00:19.518 --> 00:00:26.775 line:60% position:81%,center size:33% align:center
+Predict: plan with that model, then re-check the 100 paths with capsules. How many are valid?
+
+00:00:28.775 --> 00:00:35.713 line:60% position:81%,center size:33% align:center
+Thirty-two. Two spheres give 58, four give 60, capsules 97.
+
+00:00:36.063 --> 00:00:42.611 line:60% position:81%,center size:33% align:center
+Agreement on random samples is not validity: a planner hunts for the gaps the model misses.
